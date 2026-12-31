@@ -1,0 +1,176 @@
+{
+  "identifier" : "B6A1C0DE",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.00",
+      "familyShareable" : true,
+      "internalID" : "5A1D0001",
+      "localizations" : [
+        {
+          "description" : "Try all Pro features for 3 days.",
+          "displayName" : "3-day Trial",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_trial_3d",
+      "referenceName" : "3-day Trial",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : true,
+      "internalID" : "5A1D0002",
+      "localizations" : [
+        {
+          "description" : "Pro for good, pay once.",
+          "displayName" : "Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : true,
+      "internalID" : "5A1D0010",
+      "localizations" : [
+        {
+          "description" : "Pro for good, at the price for yearly subscribers.",
+          "displayName" : "Pro Lifetime (subscriber price)",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_from_yearly",
+      "referenceName" : "Pro Lifetime from Yearly",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "10.49",
+      "familyShareable" : true,
+      "internalID" : "5A1D0011",
+      "localizations" : [
+        {
+          "description" : "Pro for good, at the sale price.",
+          "displayName" : "Pro Lifetime (sale)",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_sale",
+      "referenceName" : "Pro Lifetime Sale",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "13.49",
+      "familyShareable" : true,
+      "internalID" : "5A1D0012",
+      "localizations" : [
+        {
+          "description" : "Pro for good, at the OctoApp user price.",
+          "displayName" : "Pro Lifetime (OctoApp users)",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_octoapp_10",
+      "referenceName" : "Pro Lifetime OctoApp 10",
+      "type" : "NonConsumable"
+    }
+,
+    {
+      "displayPrice" : "10.49",
+      "familyShareable" : true,
+      "internalID" : "5A1D0013",
+      "localizations" : [
+        {
+          "description" : "Pro for good, at the OctoApp owner price.",
+          "displayName" : "Pro Lifetime (OctoApp owners)",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro_lifetime_octoapp_30",
+      "referenceName" : "Pro Lifetime OctoApp 30",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21A0C0DE",
+      "localizations" : [
+
+      ],
+      "name" : "Future Factory Mobile Slicer Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "0.99",
+          "familyShareable" : true,
+          "groupNumber" : 2,
+          "internalID" : "5A1D0003",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Pro, billed monthly.",
+              "displayName" : "Pro Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "pro_monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Pro Monthly",
+          "subscriptionGroupID" : "21A0C0DE",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "7.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "5A1D0004",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Pro, billed yearly.",
+              "displayName" : "Pro Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "pro_yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Yearly",
+          "subscriptionGroupID" : "21A0C0DE",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,3007 @@
+{
+ "print": [
+  {
+   "title": "Quality",
+   "groups": [
+    {
+     "title": "Layer height",
+     "options": [
+      {
+       "key": "layer_height",
+       "line": null
+      },
+      {
+       "key": "initial_layer_print_height",
+       "line": null
+      },
+      {
+       "key": "enable_mixed_color_sublayer",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Line width",
+     "options": [
+      {
+       "key": "line_width",
+       "line": null
+      },
+      {
+       "key": "initial_layer_line_width",
+       "line": null
+      },
+      {
+       "key": "outer_wall_line_width",
+       "line": null
+      },
+      {
+       "key": "inner_wall_line_width",
+       "line": null
+      },
+      {
+       "key": "top_surface_line_width",
+       "line": null
+      },
+      {
+       "key": "sparse_infill_line_width",
+       "line": null
+      },
+      {
+       "key": "internal_solid_infill_line_width",
+       "line": null
+      },
+      {
+       "key": "support_line_width",
+       "line": null
+      },
+      {
+       "key": "bridge_line_width",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Seam",
+     "options": [
+      {
+       "key": "seam_position",
+       "line": null
+      },
+      {
+       "key": "staggered_inner_seams",
+       "line": null
+      },
+      {
+       "key": "seam_gap",
+       "line": null
+      },
+      {
+       "key": "seam_slope_type",
+       "line": null
+      },
+      {
+       "key": "seam_slope_conditional",
+       "line": null
+      },
+      {
+       "key": "scarf_angle_threshold",
+       "line": null
+      },
+      {
+       "key": "scarf_overhang_threshold",
+       "line": null
+      },
+      {
+       "key": "scarf_joint_speed",
+       "line": null
+      },
+      {
+       "key": "seam_slope_start_height",
+       "line": null
+      },
+      {
+       "key": "seam_slope_entire_loop",
+       "line": null
+      },
+      {
+       "key": "seam_slope_min_length",
+       "line": null
+      },
+      {
+       "key": "seam_slope_steps",
+       "line": null
+      },
+      {
+       "key": "scarf_joint_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "seam_slope_inner_walls",
+       "line": null
+      },
+      {
+       "key": "role_based_wipe_speed",
+       "line": null
+      },
+      {
+       "key": "wipe_speed",
+       "line": null
+      },
+      {
+       "key": "wipe_on_loops",
+       "line": null
+      },
+      {
+       "key": "wipe_inward",
+       "line": null
+      },
+      {
+       "key": "wipe_inward_distance",
+       "line": null
+      },
+      {
+       "key": "wipe_before_external_loop",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Precision",
+     "options": [
+      {
+       "key": "slice_closing_radius",
+       "line": null
+      },
+      {
+       "key": "resolution",
+       "line": null
+      },
+      {
+       "key": "enable_arc_fitting",
+       "line": null
+      },
+      {
+       "key": "xy_hole_compensation",
+       "line": null
+      },
+      {
+       "key": "xy_contour_compensation",
+       "line": null
+      },
+      {
+       "key": "elefant_foot_compensation",
+       "line": null
+      },
+      {
+       "key": "elefant_foot_layers_density",
+       "line": null
+      },
+      {
+       "key": "elefant_foot_compensation_layers",
+       "line": null
+      },
+      {
+       "key": "precise_outer_wall",
+       "line": null
+      },
+      {
+       "key": "precise_z_height",
+       "line": null
+      },
+      {
+       "key": "hole_to_polyhole",
+       "line": null
+      },
+      {
+       "key": "hole_to_polyhole_threshold",
+       "line": null
+      },
+      {
+       "key": "hole_to_polyhole_twisted",
+       "line": null
+      },
+      {
+       "key": "hole_to_polyhole_max_edges",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Ironing",
+     "options": [
+      {
+       "key": "ironing_type",
+       "line": null
+      },
+      {
+       "key": "ironing_pattern",
+       "line": null
+      },
+      {
+       "key": "ironing_flow",
+       "line": null
+      },
+      {
+       "key": "ironing_spacing",
+       "line": null
+      },
+      {
+       "key": "ironing_inset",
+       "line": null
+      },
+      {
+       "key": "ironing_angle",
+       "line": null
+      },
+      {
+       "key": "ironing_angle_fixed",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Z contouring",
+     "options": [
+      {
+       "key": "zaa_enabled",
+       "line": null
+      },
+      {
+       "key": "zaa_minimize_perimeter_height",
+       "line": null
+      },
+      {
+       "key": "zaa_min_z",
+       "line": null
+      },
+      {
+       "key": "zaa_dont_alternate_fill_direction",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Wall generator",
+     "options": [
+      {
+       "key": "wall_generator",
+       "line": null
+      },
+      {
+       "key": "wall_transition_angle",
+       "line": null
+      },
+      {
+       "key": "wall_transition_filter_deviation",
+       "line": null
+      },
+      {
+       "key": "wall_transition_length",
+       "line": null
+      },
+      {
+       "key": "wall_distribution_count",
+       "line": null
+      },
+      {
+       "key": "initial_layer_min_bead_width",
+       "line": null
+      },
+      {
+       "key": "min_bead_width",
+       "line": null
+      },
+      {
+       "key": "min_feature_size",
+       "line": null
+      },
+      {
+       "key": "min_length_factor",
+       "line": null
+      },
+      {
+       "key": "wall_maximum_resolution",
+       "line": null
+      },
+      {
+       "key": "wall_maximum_deviation",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Walls and surfaces",
+     "options": [
+      {
+       "key": "wall_sequence",
+       "line": null
+      },
+      {
+       "key": "is_infill_first",
+       "line": null
+      },
+      {
+       "key": "wall_direction",
+       "line": null
+      },
+      {
+       "key": "print_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "top_solid_infill_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "bottom_solid_infill_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "set_other_flow_ratios",
+       "line": null
+      },
+      {
+       "key": "first_layer_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "outer_wall_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "inner_wall_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "overhang_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "sparse_infill_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "internal_solid_infill_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "gap_fill_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "support_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "support_interface_flow_ratio",
+       "line": null
+      },
+      {
+       "key": "only_one_wall_first_layer",
+       "line": null
+      },
+      {
+       "key": "only_one_wall_top",
+       "line": null
+      },
+      {
+       "key": "min_width_top_surface",
+       "line": null
+      },
+      {
+       "key": "reduce_crossing_wall",
+       "line": null
+      },
+      {
+       "key": "max_travel_detour_distance",
+       "line": null
+      },
+      {
+       "key": "small_area_infill_flow_compensation",
+       "line": null
+      },
+      {
+       "key": "small_area_infill_flow_compensation_model",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Bridging",
+     "options": [
+      {
+       "key": "bridge_flow",
+       "line": null
+      },
+      {
+       "key": "internal_bridge_flow",
+       "line": null
+      },
+      {
+       "key": "bridge_density",
+       "line": null
+      },
+      {
+       "key": "internal_bridge_density",
+       "line": null
+      },
+      {
+       "key": "thick_bridges",
+       "line": null
+      },
+      {
+       "key": "thick_internal_bridges",
+       "line": null
+      },
+      {
+       "key": "enable_extra_bridge_layer",
+       "line": null
+      },
+      {
+       "key": "dont_filter_internal_bridges",
+       "line": null
+      },
+      {
+       "key": "counterbore_hole_bridging",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Overhangs",
+     "options": [
+      {
+       "key": "detect_overhang_wall",
+       "line": null
+      },
+      {
+       "key": "unsupported_wall_last",
+       "line": null
+      },
+      {
+       "key": "make_overhang_printable",
+       "line": null
+      },
+      {
+       "key": "make_overhang_printable_angle",
+       "line": null
+      },
+      {
+       "key": "make_overhang_printable_hole_size",
+       "line": null
+      },
+      {
+       "key": "extra_perimeters_on_overhangs",
+       "line": null
+      },
+      {
+       "key": "overhang_reverse",
+       "line": null
+      },
+      {
+       "key": "overhang_reverse_internal_only",
+       "line": null
+      },
+      {
+       "key": "overhang_reverse_threshold",
+       "line": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Strength",
+   "groups": [
+    {
+     "title": "Walls",
+     "options": [
+      {
+       "key": "wall_loops",
+       "line": null
+      },
+      {
+       "key": "alternate_extra_wall",
+       "line": null
+      },
+      {
+       "key": "detect_thin_wall",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Top/bottom shells",
+     "options": [
+      {
+       "key": "top_shell_layers",
+       "line": null
+      },
+      {
+       "key": "top_shell_thickness",
+       "line": null
+      },
+      {
+       "key": "top_color_penetration_layers",
+       "line": null
+      },
+      {
+       "key": "top_surface_density",
+       "line": null
+      },
+      {
+       "key": "top_surface_pattern",
+       "line": null
+      },
+      {
+       "key": "top_surface_fill_order",
+       "line": null
+      },
+      {
+       "key": "top_layer_direction",
+       "line": null
+      },
+      {
+       "key": "top_surface_expansion",
+       "line": null
+      },
+      {
+       "key": "top_surface_expansion_margin",
+       "line": null
+      },
+      {
+       "key": "top_surface_expansion_direction",
+       "line": null
+      },
+      {
+       "key": "bottom_shell_layers",
+       "line": null
+      },
+      {
+       "key": "bottom_shell_thickness",
+       "line": null
+      },
+      {
+       "key": "bottom_color_penetration_layers",
+       "line": null
+      },
+      {
+       "key": "bottom_surface_density",
+       "line": null
+      },
+      {
+       "key": "bottom_surface_pattern",
+       "line": null
+      },
+      {
+       "key": "bottom_surface_fill_order",
+       "line": null
+      },
+      {
+       "key": "bottom_layer_direction",
+       "line": null
+      },
+      {
+       "key": "center_of_surface_pattern",
+       "line": null
+      },
+      {
+       "key": "top_bottom_infill_wall_overlap",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Infill",
+     "options": [
+      {
+       "key": "sparse_infill_density",
+       "line": null
+      },
+      {
+       "key": "fill_multiline",
+       "line": null
+      },
+      {
+       "key": "sparse_infill_pattern",
+       "line": null
+      },
+      {
+       "key": "adaptive_infill_mode",
+       "line": null
+      },
+      {
+       "key": "adaptive_infill_interior_density",
+       "line": null
+      },
+      {
+       "key": "adaptive_infill_gradient",
+       "line": null
+      },
+      {
+       "key": "gyroid_optimized",
+       "line": null
+      },
+      {
+       "key": "sparse_infill_smooth_factor",
+       "line": null
+      },
+      {
+       "key": "infill_direction",
+       "line": null
+      },
+      {
+       "key": "sparse_infill_rotate_template",
+       "line": null
+      },
+      {
+       "key": "skin_infill_density",
+       "line": null
+      },
+      {
+       "key": "skeleton_infill_density",
+       "line": null
+      },
+      {
+       "key": "infill_lock_depth",
+       "line": null
+      },
+      {
+       "key": "skin_infill_depth",
+       "line": null
+      },
+      {
+       "key": "skin_infill_line_width",
+       "line": null
+      },
+      {
+       "key": "skeleton_infill_line_width",
+       "line": null
+      },
+      {
+       "key": "symmetric_infill_y_axis",
+       "line": null
+      },
+      {
+       "key": "infill_complete_top",
+       "line": null
+      },
+      {
+       "key": "infill_shift_step",
+       "line": null
+      },
+      {
+       "key": "lateral_lattice_angle_1",
+       "line": null
+      },
+      {
+       "key": "lateral_lattice_angle_2",
+       "line": null
+      },
+      {
+       "key": "infill_overhang_angle",
+       "line": null
+      },
+      {
+       "key": "lightning_overhang_angle",
+       "line": null
+      },
+      {
+       "key": "lightning_prune_angle",
+       "line": null
+      },
+      {
+       "key": "lightning_straightening_angle",
+       "line": null
+      },
+      {
+       "key": "infill_anchor_max",
+       "line": null
+      },
+      {
+       "key": "infill_anchor",
+       "line": null
+      },
+      {
+       "key": "internal_solid_infill_pattern",
+       "line": null
+      },
+      {
+       "key": "solid_infill_direction",
+       "line": null
+      },
+      {
+       "key": "solid_infill_rotate_template",
+       "line": null
+      },
+      {
+       "key": "gap_fill_target",
+       "line": null
+      },
+      {
+       "key": "filter_out_gap_fill",
+       "line": null
+      },
+      {
+       "key": "separated_infills",
+       "line": null
+      },
+      {
+       "key": "infill_wall_overlap",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Advanced",
+     "options": [
+      {
+       "key": "align_infill_direction_to_model",
+       "line": null
+      },
+      {
+       "key": "extra_solid_infills",
+       "line": null
+      },
+      {
+       "key": "bridge_angle",
+       "line": null
+      },
+      {
+       "key": "internal_bridge_angle",
+       "line": null
+      },
+      {
+       "key": "relative_bridge_angle",
+       "line": null
+      },
+      {
+       "key": "minimum_sparse_infill_area",
+       "line": null
+      },
+      {
+       "key": "infill_combination",
+       "line": null
+      },
+      {
+       "key": "infill_combination_max_layer_height",
+       "line": null
+      },
+      {
+       "key": "detect_narrow_internal_solid_infill",
+       "line": null
+      },
+      {
+       "key": "ensure_vertical_shell_thickness",
+       "line": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Speed",
+   "groups": [
+    {
+     "title": "First layer speed",
+     "options": [
+      {
+       "key": "initial_layer_speed",
+       "line": null
+      },
+      {
+       "key": "initial_layer_infill_speed",
+       "line": null
+      },
+      {
+       "key": "initial_layer_travel_speed",
+       "line": null
+      },
+      {
+       "key": "slow_down_layers",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Other layers speed",
+     "options": [
+      {
+       "key": "outer_wall_speed",
+       "line": null
+      },
+      {
+       "key": "inner_wall_speed",
+       "line": null
+      },
+      {
+       "key": "small_perimeter_speed",
+       "line": null
+      },
+      {
+       "key": "small_perimeter_threshold",
+       "line": null
+      },
+      {
+       "key": "sparse_infill_speed",
+       "line": null
+      },
+      {
+       "key": "internal_solid_infill_speed",
+       "line": null
+      },
+      {
+       "key": "top_surface_speed",
+       "line": null
+      },
+      {
+       "key": "gap_infill_speed",
+       "line": null
+      },
+      {
+       "key": "ironing_speed",
+       "line": null
+      },
+      {
+       "key": "support_speed",
+       "line": null
+      },
+      {
+       "key": "support_interface_speed",
+       "line": null
+      },
+      {
+       "key": "small_support_perimeter_speed",
+       "line": null
+      },
+      {
+       "key": "small_support_perimeter_threshold",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Overhang speed",
+     "options": [
+      {
+       "key": "enable_overhang_speed",
+       "line": null
+      },
+      {
+       "key": "slowdown_for_curled_perimeters",
+       "line": null
+      },
+      {
+       "key": "overhang_1_4_speed",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "overhang_2_4_speed",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "overhang_3_4_speed",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "overhang_4_4_speed",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "bridge_speed",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "internal_bridge_speed",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Travel speed",
+     "options": [
+      {
+       "key": "travel_speed",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Acceleration",
+     "options": [
+      {
+       "key": "default_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "outer_wall_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "inner_wall_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "bridge_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "sparse_infill_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "internal_solid_infill_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "initial_layer_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "initial_layer_travel_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "top_surface_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "travel_acceleration",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "accel_to_decel_enable",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "accel_to_decel_factor",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Junction Deviation",
+     "options": [
+      {
+       "key": "default_junction_deviation",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Jerk(XY)",
+     "options": [
+      {
+       "key": "default_jerk",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "outer_wall_jerk",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "inner_wall_jerk",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "infill_jerk",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "top_surface_jerk",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "initial_layer_jerk",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "initial_layer_travel_jerk",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "travel_jerk",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Advanced",
+     "options": [
+      {
+       "key": "max_volumetric_extrusion_rate_slope",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "max_volumetric_extrusion_rate_slope_segment_length",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "extrusion_rate_smoothing_external_perimeter_only",
+       "line": "Overhang speed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Support",
+   "groups": [
+    {
+     "title": "Support",
+     "options": [
+      {
+       "key": "enable_support",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_type",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_style",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_threshold_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_threshold_overlap",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "raft_first_layer_density",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "raft_first_layer_expansion",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_on_build_plate_only",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_critical_regions_only",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_remove_small_overhang",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Raft",
+     "options": [
+      {
+       "key": "raft_layers",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "raft_contact_distance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "raft_expansion",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Filament for Supports",
+     "options": [
+      {
+       "key": "support_filament",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_interface_filament",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_interface_not_for_body",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Support ironing",
+     "options": [
+      {
+       "key": "support_ironing",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_ironing_pattern",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_ironing_flow",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_ironing_spacing",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Advanced",
+     "options": [
+      {
+       "key": "support_top_z_distance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_bottom_z_distance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_wall_count",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_base_pattern",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_base_pattern_spacing",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_interface_top_layers",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_interface_bottom_layers",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_interface_pattern",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_interface_spacing",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_bottom_interface_spacing",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_expansion",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_object_xy_distance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "support_object_first_layer_gap",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "bridge_no_support",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "max_bridge_length",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "independent_support_layer_height",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Tree supports",
+     "options": [
+      {
+       "key": "tree_support_tip_diameter",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_branch_distance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_branch_distance_organic",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_top_rate",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_branch_diameter",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_branch_diameter_organic",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_branch_diameter_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_branch_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_branch_angle_organic",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_angle_slow",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_auto_brim",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "tree_support_brim_width",
+       "line": "Overhang speed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Multimaterial",
+   "groups": [
+    {
+     "title": "Prime tower",
+     "options": [
+      {
+       "key": "enable_prime_tower",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "prime_tower_skip_points",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "enable_tower_interface_features",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "enable_tower_interface_cooldown_during_tower",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "prime_tower_enable_framework",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "prime_tower_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "belt_purge_tower_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "prime_volume",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "prime_tower_brim_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "prime_tower_infill_gap",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_rotation_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_bridging",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_extra_spacing",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_extra_flow",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_max_purge_speed",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_wall_type",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_cone_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_extra_rib_length",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_rib_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_fillet_wall",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_no_sparse_layers",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_sparse_layers_combination",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "single_extruder_multi_material_priming",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Filament for Features",
+     "options": [
+      {
+       "key": "outer_wall_filament_id",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "inner_wall_filament_id",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "sparse_infill_filament_id",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "internal_solid_filament_id",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "top_surface_filament_id",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "bottom_surface_filament_id",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "wipe_tower_filament",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Ooze prevention",
+     "options": [
+      {
+       "key": "ooze_prevention",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "standby_temperature_delta",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "preheat_time",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "preheat_steps",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Flush options",
+     "options": [
+      {
+       "key": "flush_into_infill",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "flush_into_objects",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "flush_into_support",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Advanced",
+     "options": [
+      {
+       "key": "interlocking_beam",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "toolchange_ordering",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "toolchange_cyclic_order",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "toolchange_cyclic_first_layer",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "interface_shells",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "mmu_segmented_region_max_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "mmu_segmented_region_interlocking_depth",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "interlocking_beam_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "interlocking_orientation",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "interlocking_beam_layer_count",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "interlocking_depth",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "interlocking_boundary_avoidance",
+       "line": "Overhang speed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Others",
+   "groups": [
+    {
+     "title": "Skirt",
+     "options": [
+      {
+       "key": "skirt_loops",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "skirt_type",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "min_skirt_length",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "skirt_distance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "skirt_start_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "skirt_speed",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "skirt_height",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "draft_shield",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "single_loop_draft_shield",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Brim",
+     "options": [
+      {
+       "key": "brim_type",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "brim_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "leading_brim_length",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "extra_brim_width",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "brim_object_gap",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "brim_flow_ratio",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "brim_use_efc_outline",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "combine_brims",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "brim_ears_max_angle",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "brim_ears_detection_length",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "brim_ears_outer_only",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Special mode",
+     "options": [
+      {
+       "key": "slicing_mode",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "print_sequence",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "print_order",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "spiral_mode",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "spiral_mode_smooth",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "spiral_mode_max_xy_smoothing",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "spiral_starting_flow_ratio",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "spiral_finishing_flow_ratio",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "timelapse_type",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "enable_wrapping_detection",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Fuzzy skin",
+     "options": [
+      {
+       "key": "fuzzy_skin",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_mode",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_noise_type",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_point_distance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_thickness",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_scale",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_octaves",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_persistence",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_ripples_per_layer",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_ripple_offset",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_layers_between_ripple_offset",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "fuzzy_skin_first_layer",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "G-code output",
+     "options": [
+      {
+       "key": "reduce_infill_retraction",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "gcode_add_line_number",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "gcode_comments",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "high_precision_gcode",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "gcode_label_objects",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "exclude_object",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "exclude_object_tolerance",
+       "line": "Overhang speed"
+      },
+      {
+       "key": "filename_format",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Change extrusion role G-code",
+     "options": [
+      {
+       "key": "process_change_extrusion_role_gcode",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Post-processing Scripts",
+     "options": [
+      {
+       "key": "post_process",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Slicing Pipeline Plugin",
+     "options": [
+      {
+       "key": "slicing_pipeline_plugin",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Plugin Configuration",
+     "options": [
+      {
+       "key": "print_plugin_config_overrides",
+       "line": "Overhang speed"
+      }
+     ]
+    },
+    {
+     "title": "Notes",
+     "options": [
+      {
+       "key": "notes",
+       "line": "Overhang speed"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "filament": [
+  {
+   "title": "Filament",
+   "groups": [
+    {
+     "title": "",
+     "options": []
+    },
+    {
+     "title": "Basic information",
+     "options": [
+      {
+       "key": "filament_type",
+       "line": null
+      },
+      {
+       "key": "filament_vendor",
+       "line": null
+      },
+      {
+       "key": "filament_soluble",
+       "line": null
+      },
+      {
+       "key": "filament_is_support",
+       "line": null
+      },
+      {
+       "key": "filament_change_length",
+       "line": null
+      },
+      {
+       "key": "default_filament_colour",
+       "line": null
+      },
+      {
+       "key": "filament_diameter",
+       "line": null
+      },
+      {
+       "key": "filament_adhesiveness_category",
+       "line": null
+      },
+      {
+       "key": "filament_density",
+       "line": null
+      },
+      {
+       "key": "filament_shrink",
+       "line": null
+      },
+      {
+       "key": "filament_shrinkage_compensation_z",
+       "line": null
+      },
+      {
+       "key": "filament_cost",
+       "line": null
+      },
+      {
+       "key": "temperature_vitrification",
+       "line": null
+      },
+      {
+       "key": "idle_temperature",
+       "line": null
+      },
+      {
+       "key": "nozzle_temperature_range_low",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "nozzle_temperature_range_high",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Flow ratio and Pressure Advance",
+     "options": [
+      {
+       "key": "pellet_flow_coefficient",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_flow_ratio",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "enable_pressure_advance",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "pressure_advance",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "adaptive_pressure_advance",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "adaptive_pressure_advance_overhangs",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "adaptive_pressure_advance_bridges",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "adaptive_pressure_advance_model",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Print chamber temperature",
+     "options": [
+      {
+       "key": "activate_chamber_temp_control",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "chamber_temperature",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "chamber_minimal_temperature",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Print temperature",
+     "options": [
+      {
+       "key": "nozzle_temperature_initial_layer",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "nozzle_temperature",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Bed temperature",
+     "options": [
+      {
+       "key": "supertack_plate_temp_initial_layer",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "supertack_plate_temp",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "cool_plate_temp_initial_layer",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "cool_plate_temp",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "textured_cool_plate_temp_initial_layer",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "textured_cool_plate_temp",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "eng_plate_temp_initial_layer",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "eng_plate_temp",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "hot_plate_temp_initial_layer",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "hot_plate_temp",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "textured_plate_temp_initial_layer",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "textured_plate_temp",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Volumetric speed limitation",
+     "options": [
+      {
+       "key": "filament_adaptive_volumetric_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_max_volumetric_speed",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cooling",
+   "groups": [
+    {
+     "title": "",
+     "options": []
+    },
+    {
+     "title": "Cooling for specific layer",
+     "options": [
+      {
+       "key": "close_fan_the_first_x_layers",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "initial_layer_fan_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "full_fan_speed_layer",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Part cooling fan",
+     "options": [
+      {
+       "key": "fan_min_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "fan_cooling_layer_time",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "fan_max_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "slow_down_layer_time",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "reduce_fan_stop_start_freq",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "slow_down_for_layer_cooling",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "dont_slow_down_outer_wall",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "slow_down_min_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "enable_overhang_bridge_fan",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "overhang_fan_threshold",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "overhang_fan_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "internal_bridge_fan_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "support_material_interface_fan_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "ironing_fan_speed",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Auxiliary part cooling fan",
+     "options": [
+      {
+       "key": "additional_cooling_fan_speed",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Exhaust fan",
+     "options": [
+      {
+       "key": "activate_air_filtration",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "activate_air_filtration_during_print",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "during_print_exhaust_fan_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "activate_air_filtration_on_completion",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "complete_print_exhaust_fan_speed",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Advanced",
+   "groups": [
+    {
+     "title": "Filament start G-code",
+     "options": [
+      {
+       "key": "filament_start_gcode",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Change extrusion role G-code",
+     "options": [
+      {
+       "key": "filament_change_extrusion_role_gcode",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Filament end G-code",
+     "options": [
+      {
+       "key": "filament_end_gcode",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Plugin Configuration",
+     "options": [
+      {
+       "key": "filament_plugin_config_overrides",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Multimaterial",
+   "groups": [
+    {
+     "title": "Wipe tower parameters",
+     "options": [
+      {
+       "key": "filament_minimal_purge_on_wipe_tower",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_tower_interface_pre_extrusion_dist",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_tower_interface_pre_extrusion_length",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_tower_ironing_area",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_tower_interface_purge_volume",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_tower_interface_print_temp",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Prime volume",
+     "options": [
+      {
+       "key": "filament_prime_volume",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_prime_volume_nc",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Multi Filament",
+     "options": [
+      {
+       "key": "long_retractions_when_ec",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "retraction_distances_when_ec",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Tool change parameters with single extruder MM printers",
+     "options": [
+      {
+       "key": "filament_loading_speed_start",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_loading_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_unloading_speed_start",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_unloading_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_toolchange_delay",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_cooling_moves",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_cooling_initial_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_cooling_final_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_stamping_loading_speed",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_stamping_distance",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Tool change parameters with multi extruder MM printers",
+     "options": [
+      {
+       "key": "filament_multitool_ramming",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_multitool_ramming_volume",
+       "line": "Recommended nozzle temperature"
+      },
+      {
+       "key": "filament_multitool_ramming_flow",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dependencies",
+   "groups": [
+    {
+     "title": "Compatible printers",
+     "options": [
+      {
+       "key": "compatible_printers_condition",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    },
+    {
+     "title": "Compatible process profiles",
+     "options": [
+      {
+       "key": "compatible_prints_condition",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Notes",
+   "groups": [
+    {
+     "title": "Notes",
+     "options": [
+      {
+       "key": "filament_notes",
+       "line": "Recommended nozzle temperature"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "printer": [
+  {
+   "title": "Basic information",
+   "groups": [
+    {
+     "title": "Printable space",
+     "options": [
+      {
+       "key": "parallel_printheads_count",
+       "line": null
+      },
+      {
+       "key": "bed_exclude_area",
+       "line": null
+      },
+      {
+       "key": "bed_exclude_volumes",
+       "line": null
+      },
+      {
+       "key": "bed_exclude_volume_mode",
+       "line": null
+      },
+      {
+       "key": "printable_height",
+       "line": null
+      },
+      {
+       "key": "support_multi_bed_types",
+       "line": null
+      },
+      {
+       "key": "best_object_pos",
+       "line": null
+      },
+      {
+       "key": "z_offset",
+       "line": null
+      },
+      {
+       "key": "preferred_orientation",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Advanced",
+     "options": [
+      {
+       "key": "printer_structure",
+       "line": null
+      },
+      {
+       "key": "gcode_flavor",
+       "line": null
+      },
+      {
+       "key": "gcode_skip_config_block",
+       "line": null
+      },
+      {
+       "key": "pellet_modded_printer",
+       "line": null
+      },
+      {
+       "key": "bbl_use_printhost",
+       "line": null
+      },
+      {
+       "key": "printer_agent",
+       "line": null
+      },
+      {
+       "key": "use_3mf",
+       "line": null
+      },
+      {
+       "key": "scan_first_layer",
+       "line": null
+      },
+      {
+       "key": "enable_power_loss_recovery",
+       "line": null
+      },
+      {
+       "key": "disable_m73",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Belt printer",
+     "options": [
+      {
+       "key": "belt_printer",
+       "line": null
+      },
+      {
+       "key": "belt_printer_infinite_y",
+       "line": null
+      },
+      {
+       "key": "belt_slice_rotation_angle",
+       "line": null
+      },
+      {
+       "key": "belt_slice_rotation",
+       "line": null
+      },
+      {
+       "key": "belt_support_floor_offset",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Machine frame transforms",
+     "options": [
+      {
+       "key": "gcode_remap_x",
+       "line": null
+      },
+      {
+       "key": "gcode_remap_y",
+       "line": null
+      },
+      {
+       "key": "gcode_remap_z",
+       "line": null
+      },
+      {
+       "key": "belt_frame_tilt_decouple",
+       "line": null
+      },
+      {
+       "key": "belt_frame_tilt_angle",
+       "line": null
+      },
+      {
+       "key": "thumbnails",
+       "line": null
+      },
+      {
+       "key": "use_relative_e_distances",
+       "line": null
+      },
+      {
+       "key": "use_firmware_retraction",
+       "line": null
+      },
+      {
+       "key": "time_cost",
+       "line": null
+      },
+      {
+       "key": "build_plate_tilt_x",
+       "line": null
+      },
+      {
+       "key": "build_plate_tilt_y",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Plugin Configuration",
+     "options": [
+      {
+       "key": "printer_plugin_config_overrides",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Cooling Fan",
+     "options": [
+      {
+       "key": "fan_speedup_time",
+       "line": null
+      },
+      {
+       "key": "fan_speedup_overhangs",
+       "line": null
+      },
+      {
+       "key": "fan_kickstart",
+       "line": null
+      },
+      {
+       "key": "part_cooling_fan_min_pwm",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Extruder Clearance",
+     "options": [
+      {
+       "key": "extruder_clearance_radius",
+       "line": null
+      },
+      {
+       "key": "extruder_clearance_dist_to_rod",
+       "line": null
+      },
+      {
+       "key": "extruder_clearance_height_to_rod",
+       "line": null
+      },
+      {
+       "key": "extruder_clearance_height_to_lid",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Adaptive bed mesh",
+     "options": [
+      {
+       "key": "bed_mesh_min",
+       "line": null
+      },
+      {
+       "key": "bed_mesh_max",
+       "line": null
+      },
+      {
+       "key": "bed_mesh_probe_distance",
+       "line": null
+      },
+      {
+       "key": "adaptive_bed_mesh_margin",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Accessory",
+     "options": [
+      {
+       "key": "nozzle_hrc",
+       "line": null
+      },
+      {
+       "key": "auxiliary_fan",
+       "line": null
+      },
+      {
+       "key": "fan_direction",
+       "line": null
+      },
+      {
+       "key": "support_chamber_temp_control",
+       "line": null
+      },
+      {
+       "key": "support_air_filtration",
+       "line": null
+      },
+      {
+       "key": "cooling_filter_enabled",
+       "line": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Machine G-code",
+   "groups": [
+    {
+     "title": "File header G-code",
+     "options": [
+      {
+       "key": "file_start_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Machine start G-code",
+     "options": [
+      {
+       "key": "machine_start_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Machine end G-code",
+     "options": [
+      {
+       "key": "machine_end_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Printing by object G-code",
+     "options": [
+      {
+       "key": "printing_by_object_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Before layer change G-code",
+     "options": [
+      {
+       "key": "before_layer_change_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Layer change G-code",
+     "options": [
+      {
+       "key": "layer_change_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Timelapse G-code",
+     "options": [
+      {
+       "key": "time_lapse_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Clumping Detection G-code",
+     "options": [
+      {
+       "key": "wrapping_detection_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Change filament G-code",
+     "options": [
+      {
+       "key": "change_filament_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Change extrusion role G-code",
+     "options": [
+      {
+       "key": "change_extrusion_role_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Pause G-code",
+     "options": [
+      {
+       "key": "machine_pause_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Template Custom G-code",
+     "options": [
+      {
+       "key": "template_custom_gcode",
+       "line": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Notes",
+   "groups": [
+    {
+     "title": "Notes",
+     "options": [
+      {
+       "key": "printer_notes",
+       "line": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Motion ability",
+   "groups": [
+    {
+     "title": "",
+     "options": []
+    },
+    {
+     "title": "Advanced",
+     "options": [
+      {
+       "key": "emit_machine_limits_to_gcode",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Resonance Compensation",
+     "options": [
+      {
+       "key": "resonance_avoidance",
+       "line": null
+      },
+      {
+       "key": "min_resonance_avoidance_speed",
+       "line": "Resonance Avoidance Speed"
+      },
+      {
+       "key": "max_resonance_avoidance_speed",
+       "line": "Resonance Avoidance Speed"
+      },
+      {
+       "key": "input_shaping_emit",
+       "line": "Resonance Avoidance Speed"
+      },
+      {
+       "key": "input_shaping_type",
+       "line": "Resonance Avoidance Speed"
+      },
+      {
+       "key": "input_shaping_freq_x",
+       "line": "Frequency"
+      },
+      {
+       "key": "input_shaping_freq_y",
+       "line": "Frequency"
+      },
+      {
+       "key": "input_shaping_damp_x",
+       "line": "Damping"
+      },
+      {
+       "key": "input_shaping_damp_y",
+       "line": "Damping"
+      }
+     ]
+    },
+    {
+     "title": "Speed limitation",
+     "options": []
+    },
+    {
+     "title": "Acceleration limitation",
+     "options": [
+      {
+       "key": "machine_max_acceleration_extruding",
+       "line": "Damping"
+      },
+      {
+       "key": "machine_max_acceleration_retracting",
+       "line": "Damping"
+      },
+      {
+       "key": "machine_max_acceleration_travel",
+       "line": "Damping"
+      }
+     ]
+    },
+    {
+     "title": "Jerk limitation",
+     "options": [
+      {
+       "key": "machine_max_junction_deviation",
+       "line": "Damping"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Multimaterial",
+   "groups": [
+    {
+     "title": "Single extruder multi-material setup",
+     "options": [
+      {
+       "key": "single_extruder_multi_material",
+       "line": null
+      },
+      {
+       "key": "manual_filament_change",
+       "line": null
+      },
+      {
+       "key": "bed_temperature_formula",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Wipe tower",
+     "options": [
+      {
+       "key": "wipe_tower_type",
+       "line": null
+      },
+      {
+       "key": "purge_in_prime_tower",
+       "line": null
+      },
+      {
+       "key": "enable_filament_ramming",
+       "line": null
+      },
+      {
+       "key": "tool_change_on_wipe_tower",
+       "line": null
+      },
+      {
+       "key": "wait_for_temp_on_wipe_tower",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Belt purge tower",
+     "options": [
+      {
+       "key": "enable_belt_purge_tower",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Single extruder multi-material parameters",
+     "options": [
+      {
+       "key": "cooling_tube_retraction",
+       "line": null
+      },
+      {
+       "key": "cooling_tube_length",
+       "line": null
+      },
+      {
+       "key": "parking_pos_retraction",
+       "line": null
+      },
+      {
+       "key": "extra_loading_move",
+       "line": null
+      },
+      {
+       "key": "high_current_on_filament_swap",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Advanced",
+     "options": [
+      {
+       "key": "machine_load_filament_time",
+       "line": null
+      },
+      {
+       "key": "machine_unload_filament_time",
+       "line": null
+      },
+      {
+       "key": "machine_tool_change_time",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "IDEX/IQEX Configuration",
+     "options": [
+      {
+       "key": "is_imex",
+       "line": null
+      },
+      {
+       "key": "imex_firmware_managed_zones",
+       "line": null
+      },
+      {
+       "key": "imex_gantry_count",
+       "line": null
+      },
+      {
+       "key": "imex_tools_per_gantry",
+       "line": null
+      },
+      {
+       "key": "imex_tool_layout",
+       "line": null
+      },
+      {
+       "key": "imex_nozzle_clearance_x",
+       "line": null
+      },
+      {
+       "key": "imex_nozzle_clearance_y",
+       "line": null
+      },
+      {
+       "key": "imex_carriage_margin",
+       "line": null
+      },
+      {
+       "key": "imex_viz_theme",
+       "line": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Extruder",
+   "groups": [
+    {
+     "title": "",
+     "options": []
+    },
+    {
+     "title": "Basic information",
+     "options": [
+      {
+       "key": "nozzle_diameter",
+       "line": null
+      },
+      {
+       "key": "nozzle_type",
+       "line": null
+      },
+      {
+       "key": "nozzle_volume",
+       "line": null
+      },
+      {
+       "key": "extruder_printable_height",
+       "line": null
+      },
+      {
+       "key": "extruder_printable_area",
+       "line": null
+      },
+      {
+       "key": "extruder_bed_exclude_volumes",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Layer height limits",
+     "options": [
+      {
+       "key": "min_layer_height",
+       "line": null
+      },
+      {
+       "key": "max_layer_height",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Position",
+     "options": [
+      {
+       "key": "extruder_offset",
+       "line": null
+      }
+     ]
+    },
+    {
+     "title": "Retraction",
+     "options": []
+    },
+    {
+     "title": "Z-Hop",
+     "options": []
+    },
+    {
+     "title": "Retraction when switching material",
+     "options": [
+      {
+       "key": "retract_length_toolchange",
+       "line": null
+      },
+      {
+       "key": "retract_restart_extra_toolchange",
+       "line": null
+      },
+      {
+       "key": "long_retractions_when_cut",
+       "line": null
+      },
+      {
+       "key": "retraction_distances_when_cut",
+       "line": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

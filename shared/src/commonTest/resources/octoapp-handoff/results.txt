@@ -1,0 +1,8 @@
+# One iOS return URL per line, then the expected parse: id | result | printer | message
+pocketknife://print-result?v=1&id=0f6c2a52-1111-4c3e-9a51-5f0d1c1a0001&result=printing&printer=voron350 | 0f6c2a52-1111-4c3e-9a51-5f0d1c1a0001 | printing | voron350 |
+pocketknife://print-result?v=1&id=0f6c2a52-1111-4c3e-9a51-5f0d1c1a0002&result=uploaded&printer=p2s | 0f6c2a52-1111-4c3e-9a51-5f0d1c1a0002 | uploaded | p2s |
+pocketknife://print-result?v=1&id=0f6c2a52-1111-4c3e-9a51-5f0d1c1a0003&result=offline&printer=mk4 | 0f6c2a52-1111-4c3e-9a51-5f0d1c1a0003 | offline | mk4 |
+pocketknife://print-result?v=1&id=0f6c2a52-1111-4c3e-9a51-5f0d1c1a0004&result=busy&printer=cc1 | 0f6c2a52-1111-4c3e-9a51-5f0d1c1a0004 | busy | cc1 |
+pocketknife://print-result?v=1&id=0f6c2a52-1111-4c3e-9a51-5f0d1c1a0005&result=failed&printer=voron350&message=Connection%20dropped%20at%2038%25%3B%20nothing%20started | 0f6c2a52-1111-4c3e-9a51-5f0d1c1a0005 | failed | voron350 | Connection dropped at 38%; nothing started
+pocketknife://print-result?v=1&id=0f6c2a52-1111-4c3e-9a51-5f0d1c1a0006&result=cancelled&printer=octo-klipper%20%C3%BC | 0f6c2a52-1111-4c3e-9a51-5f0d1c1a0006 | cancelled | octo-klipper ü |
+pocketknife://print-result?v=1&id=0f6c2a52-1111-4c3e-9a51-5f0d1c1a0007&result=exploded&printer=p2s | 0f6c2a52-1111-4c3e-9a51-5f0d1c1a0007 | failed | p2s |

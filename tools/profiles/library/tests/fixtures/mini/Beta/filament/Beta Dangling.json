@@ -1,0 +1,12 @@
+{
+    "type": "filament",
+    "name": "Beta Dangling",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common",
+    "compatible_printers": [
+        "Beta Two 0.4 nozzle",
+        "Nonexistent 0.4 nozzle",
+        ""
+    ]
+}

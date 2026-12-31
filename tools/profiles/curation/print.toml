@@ -1,0 +1,136 @@
+# Curation of the print schema.
+# Data only; read by tools/profiles/gen_print_schema.py (stdlib tomllib). One table per option key, every field optional:
+#   view     = "simple" | "advanced" | "hidden"   (default: Orca mode; simple -> simple, advanced / expert -> advanced, develop -> hidden)
+#   label    = "..."   replaces the Orca label
+#   min, max = numbers replace Orca's range
+#   decimals = n       digits shown / allowed (default: from the Orca default and range)
+#   help     = "..."   replaces the Orca tooltip (desktop UI wording, other vendors' software)
+#   reason   = "..."   REQUIRED for view = "hidden"
+# Dependency rules (enabledWhen) and warnings are Kotlin: settings/print/PrintCuration.kt.
+# No em dashes in text (use ";"). Help text is English.
+
+# ---- Simple additions: Speed has no Orca-Simple option ----
+[slow_down_layers]
+view = "simple"
+
+[enable_overhang_speed]
+view = "simple"
+
+[slowdown_for_curled_perimeters]
+view = "simple"
+
+# ---- Hidden ----
+[post_process]
+view = "hidden"
+reason = "Post-processing scripts cannot run on a phone"
+
+[slicing_pipeline_plugin]
+view = "hidden"
+reason = "Orca plugins are not supported"
+
+[print_plugin_config_overrides]
+view = "hidden"
+reason = "Orca plugins are not supported"
+
+[gcode_add_line_number]
+view = "hidden"
+reason = "Develop option of Orca"
+
+[filename_format]
+view = "hidden"
+reason = "The app names exported files itself"
+
+# Group "Filament for Supports" (Support page): the app slices with one filament
+[support_filament]
+view = "hidden"
+reason = "Group Filament for Supports: single filament"
+
+[support_interface_filament]
+view = "hidden"
+reason = "Group Filament for Supports: single filament"
+
+[support_interface_not_for_body]
+view = "hidden"
+reason = "Group Filament for Supports: single filament"
+
+# Not editable as one text field: a table of value pairs (extrusion length, flow factor), one pair per line
+[small_area_infill_flow_compensation_model]
+view = "hidden"
+reason = "Table of value pairs, no text editor for it in v1"
+
+# ---- Ranges (Orca allows 0 and no upper limit) ----
+[layer_height]
+min = 0.05
+max = 1.0
+
+[initial_layer_print_height]
+min = 0.05
+max = 1.0
+
+# ---- Labels ----
+[line_width]
+label = "Default line width"
+
+[accel_to_decel_enable]
+label = "Adjust accel-to-decel automatically"
+help = "For Klipper firmware: the printer's max_accel_to_decel value is adjusted automatically."
+
+[accel_to_decel_factor]
+label = "Accel-to-decel factor"
+help = "For Klipper firmware: max_accel_to_decel is set to this percentage of the acceleration."
+
+# ---- Tooltip review (AC15): texts that point at desktop UI, other vendors' software or internal option names ----
+[symmetric_infill_y_axis]
+help = "Makes the infill texture mirror-symmetric about the Y axis. Use it when a model has two parts that are symmetric about the Y axis and should get matching textures."
+
+[sparse_infill_rotate_template]
+help = """Rotate the sparse infill direction per layer using a list of angles. Enter comma-separated degrees (for example 0,30,60,90). The angles are applied in order, layer by layer, and repeat when the list ends.
+
+Advanced syntax: +5 rotates by 5° every layer; +5#5 rotates by 5° every 5 layers.
+
+While a template is set, the standard infill direction is ignored. Some infill patterns (for example Gyroid) control their rotation themselves; use with care."""
+
+[infill_anchor_max]
+help = """Connect an infill line to an internal perimeter with a short segment of an additional perimeter. A percentage (for example 15%) is calculated over the infill line width. The slicer tries to connect two close infill lines with one short perimeter segment. If no segment shorter than this value is found, the infill line is connected to the perimeter on one side only, and the length of the segment taken is limited to the sparse infill anchor length, but no longer than this value.
+If set to 0, the old algorithm for infill connection is used; it should give the same result as a maximum of 1000 with an anchor length of 0."""
+
+[infill_anchor]
+help = """Connect an infill line to an internal perimeter with a short segment of an additional perimeter. A percentage (for example 15%) is calculated over the infill line width. The slicer tries to connect two close infill lines with one short perimeter segment. If no segment shorter than the maximum infill anchor length is found, the infill line is connected to the perimeter on one side only, and the length of the segment taken is limited to this value, but no longer than the maximum infill anchor length.
+Set to 0 to disable anchoring perimeters connected to a single infill line."""
+
+[max_volumetric_extrusion_rate_slope]
+help = """Smooths out sudden extrusion rate changes that happen when the printer moves from a high flow extrusion (high speed, larger width) to a lower flow extrusion (lower speed, smaller width) and back.
+
+It defines the maximum rate by which the extruded volumetric flow in mm³/s can change over time. Higher values allow bigger extrusion rate changes and give faster speed transitions.
+
+A value of 0 turns the feature off.
+
+For a high speed, high flow direct drive printer this value is usually not needed. It can still help where feature speeds vary a lot, for example when there are aggressive slowdowns due to overhangs. In that case a high value of around 300 to 350 mm³/s² gives just enough smoothing to help pressure advance produce a smoother flow transition.
+
+For slower printers without pressure advance, use a much lower value. 10 to 15 mm³/s² is a good starting point for direct drive extruders and 5 to 10 mm³/s² for Bowden extruders.
+
+Note: this setting turns arc fitting off."""
+
+[small_perimeter_speed]
+help = "Speed of perimeters with a radius at or below the small perimeters threshold (usually holes). A percentage (for example 80%) is calculated on the outer wall speed above."
+
+[small_support_perimeter_speed]
+help = "Same as Small perimeters, but for supports: the speed of support in areas at or below the small support perimeters threshold. A percentage (for example 80%) is calculated on the support or support interface speed above."
+
+[internal_bridge_speed]
+help = "Speed of internal bridges. A percentage is calculated on the external bridge speed. The default is 150%."
+
+[hole_to_polyhole]
+help = "Search for almost-circular holes that span more than one layer and convert their geometry to polyholes. Uses the nozzle size and the (biggest) diameter to compute the polyhole."
+
+[elefant_foot_layers_density]
+help = """Density of internal solid infill for the elephant foot compensation layers.
+The value is set for the second layer; the following layers become linearly denser over the height of the elephant foot compensation layers."""
+
+[fuzzy_skin_mode]
+help = """How the fuzzy skin pattern is generated. Works only with the Arachne wall generator.
+Displacement: classic mode; the pattern is formed by shifting the nozzle sideways from the original path.
+Extrusion: the pattern is formed by the amount of extruded plastic. A fast and straight algorithm without unnecessary nozzle shake that gives a smooth pattern, but it is more useful for loose walls across the whole wall stack.
+Combined: Displacement plus Extrusion. The walls look similar to Displacement, but leave no pores between the perimeters.
+
+Attention: with Extrusion and Combined, the fuzzy skin thickness must not exceed the thickness of the printed loop. The extrusion width of a layer should also not fall below about 15 to 25% of the layer height. With a 0.4 mm perimeter width and a 0.2 mm layer height the maximum fuzzy skin thickness is 0.4 - (0.2 * 0.25) = ±0.35 mm. A higher value makes slicing fail with a flow spacing error; lower the thickness until the error is gone."""

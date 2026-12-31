@@ -1,0 +1,9 @@
+{
+    "type": "machine_model",
+    "name": "Alpha One",
+    "nozzle_diameter": "0.4;0.6",
+    "family": "Alpha",
+    "not_support_bed_type": "Cool Plate;Textured Cool Plate",
+    "default_bed_type": "Textured PEI Plate",
+    "model_id": "A1"
+}

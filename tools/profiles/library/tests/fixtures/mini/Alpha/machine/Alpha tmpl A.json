@@ -1,0 +1,9 @@
+{
+    "type": "machine",
+    "name": "Alpha tmpl A",
+    "from": "system",
+    "instantiation": "false",
+    "machine_start_gcode": "A",
+    "machine_end_gcode": "A",
+    "before_layer_change_gcode": "A"
+}

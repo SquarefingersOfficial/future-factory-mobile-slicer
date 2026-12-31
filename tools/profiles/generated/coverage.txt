@@ -1,0 +1,40 @@
+Orca 2.5.5: 882 option definitions
+
+== print: 394 preset keys, 378 placed on pages
+   placed by mode: {'simple': 53, 'advanced': 303, 'expert': 20, 'develop': 2}
+   in preset keys but on no page (16): belt_purge_tower_object, calib_flowrate_topinfill_special_order, compatible_printers, compatible_printers_condition, enforce_support_layers, imex_head_filament_map, imex_parallel_mode, inherits, ironing_expansion, plugins, prime_tower_flat_ironing, print_extruder_id, print_extruder_variant, support_interface_loop_pattern, travel_speed_z, wiping_volumes_extruders
+   on a page but not in preset keys (0): 
+   types: {'enum': 40, 'bool': 85, 'int': 37, 'float': 115, 'floats': 31, 'percent': 27, 'floatOrPercent': 25, 'strings': 6, 'string': 12, 'floatsOrPercents': 13, 'bools': 2, 'ints': 1}
+   keys with no definition (0): 
+   page "Quality": Layer height(3), Line width(9), Seam(20), Precision(14), Ironing(7), Z contouring(4), Wall generator(11), Walls and surfaces(23), Bridging(9), Overhangs(9)
+   page "Strength": Walls(3), Top/bottom shells(19), Infill(34), Advanced(10)
+   page "Speed": First layer speed(4), Other layers speed(13), Overhang speed(8), Travel speed(1), Acceleration(12), Junction Deviation(1), Jerk(XY)(8), Advanced(3)
+   page "Support": Support(10), Raft(3), Filament for Supports(3), Support ironing(4), Advanced(17), Tree supports(12)
+   page "Multimaterial": Prime tower(23), Filament for Features(7), Ooze prevention(4), Flush options(3), Advanced(12)
+   page "Others": Skirt(9), Brim(11), Special mode(10), Fuzzy skin(12), G-code output(8), Change extrusion role G-code(1), Post-processing Scripts(1), Slicing Pipeline Plugin(1), Plugin Configuration(1), Notes(1)
+
+== filament: 152 preset keys, 96 placed on pages
+   placed by mode: {'advanced': 52, 'simple': 42, 'develop': 2}
+   in preset keys but on no page (56): additional_fan_full_speed_layer, close_additional_fan_first_x_layers, compatible_printers, compatible_prints, filament_change_length_nc, filament_cooling_before_tower, filament_deretraction_speed, filament_dev_ams_drying_ams_limitations, filament_dev_ams_drying_heat_distortion_temperature, filament_dev_ams_drying_temperature, filament_dev_ams_drying_time, filament_dev_chamber_drying_bed_temperature, filament_dev_chamber_drying_time, filament_dev_drying_cooling_temperature, filament_dev_drying_softening_temperature, filament_extruder_compatibility, filament_extruder_variant, filament_flush_temp, filament_flush_temp_fast, filament_flush_volumetric_speed, filament_ironing_flow, filament_ironing_inset, filament_ironing_spacing, filament_ironing_speed, filament_long_retractions_when_cut, filament_pre_cooling_temperature, filament_pre_cooling_temperature_nc, filament_preheat_temperature_delta, filament_printable, filament_ramming_parameters, filament_ramming_travel_time, filament_ramming_travel_time_nc, filament_ramming_volumetric_speed, filament_ramming_volumetric_speed_nc, filament_retract_after_wipe, filament_retract_before_wipe, filament_retract_length_nc, filament_retract_length_toolchange, filament_retract_lift_above, filament_retract_lift_below, filament_retract_lift_enforce, filament_retract_restart_extra, filament_retract_restart_extra_toolchange, filament_retract_when_changing_layer, filament_retraction_distances_when_cut, filament_retraction_length, filament_retraction_minimum_travel, filament_retraction_speed, filament_wipe, filament_wipe_distance, filament_z_hop, filament_z_hop_types, first_x_layer_fan_speed, inherits, required_nozzle_HRC, volumetric_speed_coefficients
+   on a page but not in preset keys (0): 
+   types: {'strings': 14, 'floats': 65, 'ints': 42, 'enums': 3, 'bools': 19, 'percents': 5, 'string': 4}
+   keys with no definition (0): 
+   page "Filament": -(0), Basic information(16), Flow ratio and Pressure Advance(8), Print chamber temperature(3), Print temperature(2), Bed temperature(12), Volumetric speed limitation(2)
+   page "Cooling": -(0), Cooling for specific layer(3), Part cooling fan(14), Auxiliary part cooling fan(1), Exhaust fan(5)
+   page "Advanced": Filament start G-code(1), Change extrusion role G-code(1), Filament end G-code(1), Plugin Configuration(1)
+   page "Multimaterial": Wipe tower parameters(6), Prime volume(2), Multi Filament(2), Tool change parameters with single extruder MM printers(10), Tool change parameters with multi extruder MM printers(3)
+   page "Dependencies": Compatible printers(1), Compatible process profiles(1)
+   page "Notes": Notes(1)
+
+== printer: 208 preset keys, 120 placed on pages
+   placed by mode: {'advanced': 95, 'develop': 10, 'expert': 10, 'simple': 5}
+   in preset keys but on no page (88): bed_custom_model, bed_custom_texture, default_bed_type, default_filament_profile, default_nozzle_volume_type, default_print_profile, deretract_speed_extruder_change, deretraction_speed, enable_long_retraction_when_cut, enable_pre_heating, extruder_colour, extruder_max_nozzle_count, extruder_type, extruder_variant_list, farthest_point_timelapse, flashforge_serial_number, grab_length, group_algo_with_time, head_wrap_detect_zone, host_type, hotend_cooling_rate, hotend_heating_rate, imex_mode_active_tools, imex_mode_gcodes, imex_mode_names, inherits, machine_bed_mass_Y, machine_hotend_change_time, machine_max_acceleration_e, machine_max_acceleration_x, machine_max_acceleration_y, machine_max_acceleration_z, machine_max_force_Y, machine_max_jerk_e, machine_max_jerk_x, machine_max_jerk_y, machine_max_jerk_z, machine_max_printed_mass, machine_max_speed_e, machine_max_speed_x, machine_max_speed_y, machine_max_speed_z, machine_min_extruding_rate, machine_min_travel_rate, machine_prepare_compensation_time, master_extruder_id, nozzle_flush_dataset, nozzle_height, parallel_printheads_bed_exclude_areas, physical_extruder_map, print_host, print_host_webui, printable_area, printer_extruder_id, printer_extruder_variant, printer_model, printer_technology, printer_variant, printhost_apikey, printhost_authorization_type, printhost_cafile, printhost_password, printhost_port, printhost_ssl_ignore_revoke, printhost_user, retract_after_wipe, retract_before_wipe, retract_lift_above, retract_lift_below, retract_lift_enforce, retract_restart_extra, retract_when_changing_layer, retraction_length, retraction_minimum_travel, retraction_speed, support_cooling_filter, support_fast_purge_mode, support_object_skip_flush, support_parallel_printheads, thumbnails_format, travel_slope, upward_compatible_machine, wipe, wipe_distance, wrapping_detection_layers, wrapping_exclude_area, z_hop, z_hop_types
+   on a page but not in preset keys (0): 
+   types: {'string': 32, 'float': 38, 'enum': 18, 'point': 4, 'floats': 40, 'int': 8, 'points': 5, 'strings': 10, 'bool': 38, 'bools': 3, 'enums': 5, 'percents': 2, 'ints': 4, 'pointsGroups': 1}
+   keys with no definition (0): 
+   page "Basic information": Printable space(9), Advanced(10), Belt printer(5), Machine frame transforms(11), Plugin Configuration(1), Cooling Fan(4), Extruder Clearance(4), Adaptive bed mesh(4), Accessory(6)
+   page "Machine G-code": File header G-code(1), Machine start G-code(1), Machine end G-code(1), Printing by object G-code(1), Before layer change G-code(1), Layer change G-code(1), Timelapse G-code(1), Clumping Detection G-code(1), Change filament G-code(1), Change extrusion role G-code(1), Pause G-code(1), Template Custom G-code(1)
+   page "Notes": Notes(1)
+   page "Motion ability": -(0), Advanced(1), Resonance Compensation(9), Speed limitation(0), Acceleration limitation(3), Jerk limitation(1)
+   page "Multimaterial": Single extruder multi-material setup(3), Wipe tower(5), Belt purge tower(1), Single extruder multi-material parameters(5), Advanced(3), IDEX/IQEX Configuration(9)
+   page "Extruder": -(0), Basic information(6), Layer height limits(2), Position(1), Retraction(0), Z-Hop(0), Retraction when switching material(4)

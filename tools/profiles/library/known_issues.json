@@ -1,0 +1,18 @@
+{
+ "dangling_compat_names": [
+  {
+   "kind": "process",
+   "vendor": "TwoTrees",
+   "preset": "fdm_process_TwoTrees_common",
+   "name": "TwoTrees SP-5 0.4 nozzle",
+   "why": "upstream typo: abstract preset names a variant that does not exist"
+  }
+ ],
+ "bom_files": [
+  "BenFab/process/fdm_process_benfab_04020.json",
+  "BenFab/process/fdm_process_benfab_06030.json",
+  "BenFab/process/fdm_process_benfab_08040.json",
+  "BenFab/process/fdm_process_benfab_10050.json",
+  "BenFab/process/fdm_process_benfab_common.json"
+ ]
+}

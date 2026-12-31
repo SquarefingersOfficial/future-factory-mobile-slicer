@@ -1,0 +1,8 @@
+{
+    "type": "process",
+    "name": "Alpha LegacyOld",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "Alpha 0.20mm",
+    "wall_infill_order": "outer wall/inner wall/infill"
+}

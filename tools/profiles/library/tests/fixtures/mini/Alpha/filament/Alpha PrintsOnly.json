@@ -1,0 +1,8 @@
+{
+    "type": "filament",
+    "name": "Alpha PrintsOnly",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common",
+    "compatible_prints_condition": "layer_height==0.2"
+}

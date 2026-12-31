@@ -1,0 +1,61 @@
+[versions]
+agp = "8.13.2"
+kotlin = "2.3.21"
+composeMultiplatform = "1.11.1"
+material3 = "1.11.0-alpha07"
+coroutines = "1.10.2"
+activityCompose = "1.10.1"
+lifecycle = "2.9.4"
+licensee = "1.13.0"
+kotlinxIo = "0.9.0"
+serialization = "1.11.0"
+okio = "3.18.2"
+napier = "2.7.1"
+sentry = "8.63.0"
+playBilling = "9.1.0"
+playReview = "2.0.2"
+profileinstaller = "1.4.1"
+benchmark = "1.4.1"
+uiautomator = "2.3.0"
+sentryGradle = "6.29.0"
+
+[libraries]
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+androidx-test-runner = { module = "androidx.test:runner", version = "1.6.2" }
+androidx-test-junit = { module = "androidx.test.ext:junit", version = "1.2.1" }
+androidx-core = { module = "androidx.core:core-ktx", version = "1.17.0" }
+androidx-webkit = { module = "androidx.webkit:webkit", version = "1.12.1" }
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinxIo" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+napier = { module = "io.github.aakira:napier", version.ref = "napier" }
+# Proprietary, approved exception; licensee allowDependency in the root build.gradle.kts.
+play-billing = { module = "com.android.billingclient:billing", version.ref = "playBilling" }
+play-review = { module = "com.google.android.play:review", version.ref = "playReview" }
+sentry-android = { module = "io.sentry:sentry-android", version.ref = "sentry" }
+# Installs the bundled baseline profile (src/androidMain/baseline-prof.txt) on non-Play installs too. Apache-2.0, no network.
+androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstaller" }
+# :benchmark only (never shipped).
+androidx-benchmark-macro = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "benchmark" }
+androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+androidTest = { id = "com.android.test", version.ref = "agp" }
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+# Build time only (MIT): links the R8 mapping to each release build and uploads it. Nothing of it ships in the app.
+sentryAndroid = { id = "io.sentry.android.gradle", version.ref = "sentryGradle" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+licensee = { id = "app.cash.licensee", version.ref = "licensee" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

@@ -1,0 +1,7 @@
+{
+    "type": "filament",
+    "name": "OFL Generic PLA",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common"
+}

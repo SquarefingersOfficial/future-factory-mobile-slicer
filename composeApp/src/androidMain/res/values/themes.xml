@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch window and platform surfaces; the app's own look is the Compose theme. -->
+    <style name="Theme.PocketKnife" parent="@android:style/Theme.Material.Light.NoActionBar" />
+</resources>

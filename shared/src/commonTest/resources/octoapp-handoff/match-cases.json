@@ -1,0 +1,80 @@
+{
+  "_doc": "OctoApp handoff contract section 6. Input: PocketKnife printer facts + printers-v1.json. Expected per OctoApp printer id: match (exact | larger | mismatch | blocked | unknown), tag (null = none), and the preselected id with nothing remembered (computed over all printers). OctoApp ids not listed in a case are not asserted. Volumes from tools/profiles/dist/library/printers.json.",
+  "cases": [
+    {
+      "pocketKnife": { "name": "Voron 2.4 350", "printerModel": "Voron 2.4 350", "gcodeFlavor": "klipper", "volume": { "x": 350, "y": 350, "z": 325 } },
+      "expected": {
+        "voron350": ["exact", null],
+        "voron350-garage": ["exact", null],
+        "ratrig500": ["larger", "Larger print volume"],
+        "voron02": ["mismatch", "Different print volume"],
+        "p2s": ["blocked", "Needs a Bambu Lab printer profile"],
+        "bambu-new": ["blocked", "Needs a Bambu Lab printer profile"],
+        "mk4": ["mismatch", "Sliced for Klipper"],
+        "octo-default": ["mismatch", "Sliced for Klipper"],
+        "octo-klipper": ["mismatch", "Different print volume"],
+        "cc1": ["mismatch", "Sliced for Klipper"],
+        "cc2": ["mismatch", "Sliced for Klipper"],
+        "no-profile": ["unknown", null]
+      },
+      "preselect": null
+    },
+    {
+      "pocketKnife": { "name": "Bambu Lab P2S", "printerModel": "Bambu Lab P2S", "gcodeFlavor": "marlin", "volume": { "x": 256, "y": 256, "z": 256 } },
+      "expected": {
+        "voron350": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "voron350-garage": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "ratrig500": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "voron02": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "p2s": ["exact", null],
+        "bambu-new": ["unknown", null],
+        "mk4": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "octo-default": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "octo-klipper": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "cc1": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "cc2": ["mismatch", "Sliced for Bambu Lab P2S"],
+        "no-profile": ["mismatch", "Sliced for Bambu Lab P2S"]
+      },
+      "preselect": "p2s"
+    },
+    {
+      "_note": "A2L is in Orca's library but not in OctoApp's BambuPrinterModel: model unknown, only family + volume count.",
+      "pocketKnife": { "name": "Bambu Lab A2L", "printerModel": "Bambu Lab A2L", "gcodeFlavor": "marlin", "volume": { "x": 330, "y": 320, "z": 325 } },
+      "expected": {
+        "p2s": ["mismatch", "Different print volume"],
+        "bambu-new": ["unknown", null],
+        "voron350": ["mismatch", "Sliced for Bambu Lab A2L"]
+      },
+      "preselect": null
+    },
+    {
+      "_note": "Real 200 mm printer: OctoPrint default volume counts as known because it equals the PocketKnife volume.",
+      "pocketKnife": { "name": "My 200 printer", "printerModel": "", "gcodeFlavor": "marlin", "volume": { "x": 200, "y": 200, "z": 200 } },
+      "expected": {
+        "octo-default": ["exact", null],
+        "mk4": ["larger", "Larger print volume"],
+        "voron350": ["mismatch", "Sliced for Marlin"]
+      },
+      "preselect": "octo-default"
+    },
+    {
+      "_note": "OctoPrint default volume with a different PocketKnife volume counts as unknown volume (no volume tag, no preselect).",
+      "pocketKnife": { "name": "Ender 3 V3", "printerModel": "Creality Ender-3 V3", "gcodeFlavor": "marlin", "volume": { "x": 220, "y": 220, "z": 250 } },
+      "expected": {
+        "octo-default": ["unknown", null],
+        "mk4": ["mismatch", "Different print volume"]
+      },
+      "preselect": null
+    },
+    {
+      "pocketKnife": { "name": "Elegoo Centauri Carbon", "printerModel": "Elegoo Centauri Carbon", "gcodeFlavor": "klipper", "volume": { "x": 256, "y": 256, "z": 256 } },
+      "expected": {
+        "cc1": ["exact", null],
+        "cc2": ["mismatch", "Sliced for Elegoo Centauri Carbon"],
+        "voron350": ["mismatch", "Sliced for Elegoo Centauri Carbon"],
+        "p2s": ["blocked", "Needs a Bambu Lab printer profile"]
+      },
+      "preselect": "cc1"
+    }
+  ]
+}

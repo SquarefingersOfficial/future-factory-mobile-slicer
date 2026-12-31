@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "purchase": {
+    "planOrder": ["trial", "monthly", "yearly", "lifetime"],
+    "tags": {
+      "yearly": "popular",
+      "lifetime": "best_value"
+    },
+    "android": {
+      "monthly": "pro_monthly",
+      "yearly": "pro_yearly",
+      "lifetime": "pro_lifetime",
+      "lifetimeUpgrade": "pro_lifetime_from_yearly"
+    },
+    "ios": {
+      "trial": "pro_trial_3d",
+      "monthly": "pro_monthly",
+      "yearly": "pro_yearly",
+      "lifetime": "pro_lifetime",
+      "lifetimeUpgrade": "pro_lifetime_from_yearly"
+    },
+    "sales": [
+      { "plan": "lifetime", "android": "pro_lifetime_sale", "ios": "pro_lifetime_sale" }
+    ],
+    "crossApp": {
+      "promoteInstall": { "android": false, "ios": false },
+      "installed": { "android": "pro_lifetime_octoapp_10", "ios": "pro_lifetime_octoapp_10", "tag": null, "label": "Pay once; yours for good" },
+      "lifetime": { "android": "pro_lifetime_octoapp_30", "ios": "pro_lifetime_octoapp_30", "tag": null, "label": "Pay once; yours for good" }
+    }
+  }
+}

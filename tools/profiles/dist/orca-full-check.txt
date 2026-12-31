@@ -1,0 +1,100 @@
+Full-library check against Orca (tools/profiles/full_check.sh). Generated, do not edit.
+Orca dump: 73 vendor files. Unexplained differences: 0. Known differences listed: 18. Stale known entries: 0.
+
+kind      compared  identical  differing  missing-in-library  missing-in-orca  resolve-failed
+machine       1248       1247          1                   0                0               0
+filament      8165       8165          0                   0                0               0
+process       3382       3382          0                   0                0               0
+total        12795      12794          1
+
+Differences per key (presets differing, of which listed in orca_known_diffs.json), 3 examples each:
+
+1 x auxiliary_fan (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '0'
+    ours: '1'
+
+1 x before_layer_change_gcode (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: ';BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0\n'
+    ours: '...;[layer_z]\nG92 E0\nTIMELAPSE_TAKE_FRAME\nDEFECT_DETECTION_D...' (differs at char 42, length 87)
+
+1 x change_filament_gcode (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: ''
+    ours: ';===== date: 20260607 =====================\n; Change Tool[p...' (differs at char 0, length 1524)
+
+1 x enable_filament_ramming (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '1'
+    ours: '0'
+
+1 x layer_change_gcode (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: ';AFTER_LAYER_CHANGE\n;[layer_z]'
+    ours: '...R_CHANGE\n;[layer_z]\nSET_PRINT_STATS_INFO TOTAL_LAYER={tota...' (differs at char 31, length 113)
+
+1 x machine_end_gcode (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: 'PRINT_END'
+    ours: ';===== date: 20260605 =====================\n; layer [layer_...' (differs at char 0, length 946)
+
+1 x machine_max_jerk_z (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '0.2,0.4,0.2,0.4,0.2,0.4,0.2,0.4,0.2,0.4,0.2,0.4,0.2,0.4,0.2,0.4'
+    ours: '3,0.4,3,0.4,3,0.4,3,0.4,3,0.4,3,0.4,3,0.4,3,0.4'
+
+1 x machine_max_speed_e (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25'
+    ours: '30,25,30,25,30,25,30,25,30,25,30,25,30,25,30,25'
+
+1 x machine_max_speed_z (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12'
+    ours: '20,12,20,12,20,12,20,12,20,12,20,12,20,12,20,12'
+
+1 x machine_pause_gcode (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: 'M601'
+    ours: 'M600'
+
+1 x machine_start_gcode (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: 'PRINT_START  TOOL_TEMP={first_layer_temperature[initial_tool...' (differs at char 0, length 7589)
+    ours: 'SET_PRINT_AUTO_BED_LEVELING ENABLE=1\nSET_TIME_LAPSE_CAMERA ...' (differs at char 0, length 5533)
+
+1 x machine_tool_change_time (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '0'
+    ours: '5'
+
+1 x nozzle_volume (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '0,0,0,0,0,0,0,0'
+    ours: '143,143,143,143,143,143,143,143'
+
+1 x retract_before_wipe (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '70%,70%,70%,70%,70%,70%,70%,70%'
+    ours: '0%,0%,0%,0%,0%,0%,0%,0%'
+
+1 x retract_length_toolchange (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '2,2,2,2,2,2,2,2'
+    ours: '10,10,10,10,10,10,10,10'
+
+1 x retract_lift_below (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '0,0,0,0,0,0,0,0'
+    ours: '269,269,269,269,269,269,269,269'
+
+1 x thumbnails (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: '48x48/PNG,300x300/PNG'
+    ours: '48x48/PNG, 300x300/PNG'
+
+1 x z_hop_types (listed: 1)
+  machine Snapmaker / Snapmaker U1 (0.4+0.6 nozzle)
+    orca: 'Normal Lift,Normal Lift,Normal Lift,Normal Lift,Normal Lift,...' (differs at char 0, length 95)
+    ours: 'Auto Lift,Auto Lift,Auto Lift,Auto Lift,Auto Lift,Auto Lift,...' (differs at char 0, length 79)

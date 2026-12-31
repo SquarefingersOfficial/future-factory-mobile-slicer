@@ -1,0 +1,10 @@
+{
+    "type": "filament",
+    "name": "Alpha LegacyChamber",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common",
+    "chamber_temperatures": [
+        "65"
+    ]
+}

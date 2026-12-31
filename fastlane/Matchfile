@@ -1,0 +1,10 @@
+# Own match repo for PocketKnife. CI reads it with the job token (the pocketknife project is on the
+# repo's CI/CD job token allowlist); locally git uses `glab auth git-credential`. Passphrase: MATCH_PASSWORD.
+if ENV["CI_JOB_TOKEN"]
+  git_url("https://gitlab-ci-token:#{ENV['CI_JOB_TOKEN']}@gitlab.com/realoctoapp/pocketknife-match.git")
+else
+  git_url("https://gitlab.com/realoctoapp/pocketknife-match.git")
+end
+storage_mode("git")
+type("appstore")
+app_identifier(["de.crysxd.pocketknife"])

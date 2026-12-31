@@ -1,0 +1,8 @@
+{
+    "type": "filament",
+    "name": "Alpha Cond",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common",
+    "compatible_printers_condition": "printer_notes=~/.*PRINTER_MODEL_ONE[^_a-zA-Z0-9]*/ and nozzle_diameter[0]==0.4"
+}

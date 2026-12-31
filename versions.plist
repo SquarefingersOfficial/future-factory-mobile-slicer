@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Single source of the app version (Android + iOS). Bump both before cutting a beta tag; the tag must be
+	     "<VersionName>-beta" (CI verify jobs fail otherwise). VersionCode must grow with every upload (Play versionCode, TestFlight build). -->
+	<key>VersionName</key>
+	<string>1.0.14</string>
+	<key>VersionCode</key>
+	<string>16</string>
+</dict>
+</plist>

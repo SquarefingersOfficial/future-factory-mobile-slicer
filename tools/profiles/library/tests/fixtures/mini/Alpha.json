@@ -1,0 +1,80 @@
+{
+    "name": "Alpha Printers",
+    "version": "1",
+    "machine_model_list": [
+        {
+            "name": "Alpha One",
+            "sub_path": "machine/Alpha One.json"
+        }
+    ],
+    "machine_list": [
+        {
+            "name": "fdm_alpha_common",
+            "sub_path": "machine/fdm_alpha_common.json"
+        },
+        {
+            "name": "Alpha tmpl A",
+            "sub_path": "machine/Alpha tmpl A.json"
+        },
+        {
+            "name": "Alpha tmpl B",
+            "sub_path": "machine/Alpha tmpl B.json"
+        },
+        {
+            "name": "Alpha One 0.4 nozzle",
+            "sub_path": "machine/Alpha One 0.4 nozzle.json"
+        },
+        {
+            "name": "Alpha One 0.6 nozzle",
+            "sub_path": "machine/Alpha One 0.6 nozzle.json"
+        }
+    ],
+    "filament_list": [
+        {
+            "name": "Alpha PLA",
+            "sub_path": "filament/Alpha PLA.json"
+        },
+        {
+            "name": "Alpha Unrestricted",
+            "sub_path": "filament/Alpha Unrestricted.json"
+        },
+        {
+            "name": "Alpha Cond",
+            "sub_path": "filament/Alpha Cond.json"
+        },
+        {
+            "name": "Alpha NotCond",
+            "sub_path": "filament/Alpha NotCond.json"
+        },
+        {
+            "name": "Alpha Sem",
+            "sub_path": "filament/Alpha Sem.json"
+        },
+        {
+            "name": "Alpha PrintsOnly",
+            "sub_path": "filament/Alpha PrintsOnly.json"
+        },
+        {
+            "name": "Alpha LegacyChamber",
+            "sub_path": "filament/Alpha LegacyChamber.json"
+        }
+    ],
+    "process_list": [
+        {
+            "name": "Alpha 0.20mm",
+            "sub_path": "process/Alpha 0.20mm.json"
+        },
+        {
+            "name": "Alpha Unrestricted Process",
+            "sub_path": "process/Alpha Unrestricted Process.json"
+        },
+        {
+            "name": "Alpha LegacyOld",
+            "sub_path": "process/Alpha LegacyOld.json"
+        },
+        {
+            "name": "Alpha LegacyBoth",
+            "sub_path": "process/Alpha LegacyBoth.json"
+        }
+    ]
+}

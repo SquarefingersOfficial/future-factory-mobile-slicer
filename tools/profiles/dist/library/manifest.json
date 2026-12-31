@@ -1,0 +1,7 @@
+{
+"format":1,
+"orca":"2.5.5",
+"sourceTreeSha256":"65f36e1828d84208c4ce22f918990dc2a4a4bf2631eb6dc73a1a32d238cfd666",
+"counts":{"vendors":73,"model":476,"machine":1533,"filament":9643,"process":3910,"variants":1248},
+"files":{"pack.jsonl":{"sha256":"84dda705720ddbae14724b9555e52571c53f5c3e9aeb5d6941379e45a01f1e1d","size":19189075},"presets.json":{"sha256":"095ef122e4d6d572ac5f3fa1f4af2ef9eda08dfefdfbe01337e319a5c47fdc6a","size":1745923},"printers.json":{"sha256":"3cc0e6122a790266addbe19c9baa8f5dabc37573e00218d982558ccf850bc45a","size":681619},"compat.json":{"sha256":"cfe8b58c29ae8c39f4b813bf9c46f5f4180af645b54612698b89a289e7108d71","size":190187},"defaults.json":{"sha256":"d6c2f6b5734e1c951f14e14d00dabcb77b71234f125c6ec785407a569fc425c1","size":23709}}
+}

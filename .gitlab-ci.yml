@@ -1,0 +1,513 @@
+# PocketKnife CI: tests on every push, beta builds for `x.y.z-beta` tags, store releases for `x.y.z` tags.
+# Runners: shared Mac runners, tags `android` / `ios`.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages:
+  - test
+  - build
+  - verify
+  - deploy
+
+variables:
+  GIT_LFS_SKIP_SMUDGE: "1"   # the runner has no git-lfs at checkout; libs/ (git-lfs) are pulled in .fetch_lfs
+  GIT_STRATEGY: clone        # fresh checkout per job: never inherits git config (lfs filters) from an earlier job
+  GIT_DEPTH: "20"
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-home"
+
+cache:
+  key: ${CI_PROJECT_ID}
+  paths:
+    - .gradle-home/caches/
+    - .gradle-home/wrapper/
+    - .tools/
+    - vendor/bundle/
+
+.fetch_lfs: &fetch_lfs
+  - export PATH="/opt/homebrew/bin:$PATH"
+  # The shared Mac runners have no git-lfs. Instead of installing it on the runner,
+  # fetch a pinned release into the cached .tools/ folder and verify its checksum.
+  - |
+    if ! git lfs version >/dev/null 2>&1; then
+      LFS_VERSION=3.8.1
+      LFS_SHA256=0ba10e897e0496412cd86eacaed4ed554c97ddc29bc5c709d28faa5eaaa2222c
+      LFS_DIR="$CI_PROJECT_DIR/.tools/git-lfs-$LFS_VERSION"
+      if [ ! -x "$LFS_DIR/git-lfs" ]; then
+        mkdir -p "$CI_PROJECT_DIR/.tools"
+        curl -sSLf -o /tmp/git-lfs-$CI_JOB_ID.zip "https://github.com/git-lfs/git-lfs/releases/download/v$LFS_VERSION/git-lfs-darwin-arm64-v$LFS_VERSION.zip"
+        echo "$LFS_SHA256  /tmp/git-lfs-$CI_JOB_ID.zip" | shasum -a 256 -c -
+        unzip -q -o /tmp/git-lfs-$CI_JOB_ID.zip -d "$CI_PROJECT_DIR/.tools"
+        rm -f /tmp/git-lfs-$CI_JOB_ID.zip
+      fi
+      export PATH="$LFS_DIR:$PATH"
+    fi
+  - git lfs version
+  # install -> pull -> uninstall in one step: a filter left in .git/config would make the runner's next checkout of this reused
+  # build dir call git-lfs, which is not on the runner's PATH ("git-lfs: command not found", second pipeline).
+  - git lfs install --local && git lfs pull && git lfs uninstall --local
+
+# Local.properties: sdk.dir from the runner env (ANDROID_SDK_ROOT).
+.android_env: &android_env
+  - export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+  - 'echo "sdk.dir=$ANDROID_HOME" > local.properties'
+  - chmod +x gradlew
+
+# XcodeGen is not installed on the group runners: pinned release into the cached .tools/ folder, sha256 = GitHub's asset digest.
+.fetch_xcodegen: &fetch_xcodegen
+  - |
+    if ! command -v xcodegen >/dev/null 2>&1; then
+      XG_VERSION=2.46.0
+      XG_SHA256=4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+      XG_DIR="$CI_PROJECT_DIR/.tools/xcodegen-$XG_VERSION"
+      if [ ! -x "$XG_DIR/xcodegen/bin/xcodegen" ]; then
+        mkdir -p "$XG_DIR"
+        curl -sSLf -o /tmp/xcodegen-$CI_JOB_ID.zip "https://github.com/yonaskolb/XcodeGen/releases/download/$XG_VERSION/xcodegen.zip"
+        echo "$XG_SHA256  /tmp/xcodegen-$CI_JOB_ID.zip" | shasum -a 256 -c -
+        unzip -q -o /tmp/xcodegen-$CI_JOB_ID.zip -d "$XG_DIR"
+        rm -f /tmp/xcodegen-$CI_JOB_ID.zip
+      fi
+      export PATH="$XG_DIR/xcodegen/bin:$PATH"
+    fi
+  - xcodegen --version
+
+# Exports DEVELOPER_DIR instead of `sudo xcode-select -s`
+# (the runner is shared with other projects, a global switch would leak into their jobs). Logic lives in tools/xcode_env.sh.
+.before_xcode_build: &before_xcode_build
+  - XCODE_VERSION=`cat xcode_version`
+  - echo "Selecting Xcode $XCODE_VERSION"
+  - source tools/xcode_env.sh
+  - echo "DEVELOPER_DIR=$DEVELOPER_DIR"
+
+test_shared:
+  stage: test
+  tags:
+    - android
+  before_script:
+    - *fetch_lfs
+    - *android_env
+  script:
+    - ./gradlew :shared:testDebugUnitTest licensee --no-daemon
+    # AC21: only the beta build jobs compile Pro unlocked
+    - grep -q "proUnlocked = false" shared/build/generated/pro/commonMain/kotlin/de/crysxd/pocketknife/feature/pro/BuildConstants.kt
+    - python3 tools/check-intent-logs.py
+    - tools/version.sh --check
+  after_script:
+    - rm -f local.properties
+    - git config --local --remove-section filter.lfs 2>/dev/null || true
+  artifacts:
+    when: always
+    expire_in: 3 days
+    reports:
+      junit: shared/build/test-results/testDebugUnitTest/*.xml
+
+test_ios:
+  stage: test
+  tags:
+    - ios
+  before_script:
+    - *fetch_lfs
+    - *android_env   # Gradle (Kotlin/Native) still reads local.properties
+    - *fetch_xcodegen
+  script:
+    - *before_xcode_build
+    - ./gradlew :shared:iosSimulatorArm64Test --no-daemon
+    - cd iosApp && xcodegen generate
+    - xcodebuild -project iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Debug ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+  after_script:
+    - ./gradlew --stop >/dev/null 2>&1 || true   # Xcode's Gradle phase leaves a daemon writing to .gradle-home
+    - rm -f local.properties
+    - git config --local --remove-section filter.lfs 2>/dev/null || true
+  artifacts:
+    when: always
+    expire_in: 3 days
+    reports:
+      junit: shared/build/test-results/iosSimulatorArm64Test/*.xml
+
+# Android baseline profile: BaselineProfileGenerator on a Gradle managed emulator records the
+# code the app runs at start and in the editor journey; the build jobs of the same pipeline package it (test stage artifacts reach every
+# build job). MRs: must pass, so a broken journey shows up before a release. Beta / release tags: allowed to fail (emulators are the
+# flakiest part of CI); the build then ships the committed composeApp/src/androidMain/baseline-prof.txt. The emulator needs the bare-metal
+# runner (`test_env`), the Tart VM has no nested virtualization.
+generate_baseline_profile:
+  stage: test
+  tags:
+    - test_env
+    - android
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+(-beta)?$/
+      allow_failure: true
+  retry: 1
+  timeout: 45m
+  before_script:
+    - *fetch_lfs
+    - *android_env
+  script:
+    - tools/benchmark/update-baseline-profile.sh
+  after_script:
+    - ./gradlew --stop >/dev/null 2>&1 || true
+    - rm -f local.properties
+    - git config --local --remove-section filter.lfs 2>/dev/null || true
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - composeApp/src/androidMain/baseline-prof.txt
+      - benchmark/build/outputs/androidTest-results/
+      - benchmark/build/outputs/managed_device_android_test_additional_output/
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Beta distribution. Runs only for tags `x.y.z-beta` (store releases: `x.y.z`, end of file), e.g. `git tag -a 1.0.0-beta -m "notes"`.
+# versions.plist VersionName must equal the tag without `-beta` (verify jobs). Release notes = tag message.
+# Secrets are CI variables (project CI/CD settings), written to files in the job and deleted in after_script.
+# ---------------------------------------------------------------------------------------------------------------------------------
+
+.only_beta: &only_beta
+  - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+-beta$/
+
+# Store release: tag `x.y.z`, rebuilt from source (needs its own VersionCode, the beta's is taken).
+.only_release: &only_release
+  - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+$/
+
+.only_beta_or_release: &only_beta_or_release
+  - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+(-beta)?$/
+
+# Pinned tools in the cached .tools/ folder (nothing is installed on the shared runners): sentry-cli (npm, MIT) and firebase-tools.
+.node_env: &node_env
+  - export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+  - export npm_config_cache="$CI_PROJECT_DIR/.tools/npm-cache"
+  - node --version
+
+.fetch_sentry_cli: &fetch_sentry_cli
+  - *node_env
+  - |
+    if [ ! -x "$CI_PROJECT_DIR/.tools/sentry-cli-3.8.2/node_modules/.bin/sentry-cli" ]; then
+      npm install --silent --no-audit --no-fund --prefix "$CI_PROJECT_DIR/.tools/sentry-cli-3.8.2" @sentry/cli@3.8.2
+    fi
+  - export PATH="$CI_PROJECT_DIR/.tools/sentry-cli-3.8.2/node_modules/.bin:$PATH"
+  - export SENTRY_AUTH_TOKEN="$SENTRY_TOKEN"
+  - sentry-cli --version
+
+.release_notes: &release_notes
+  - mkdir -p outputs
+  - |
+    NOTES="${CI_COMMIT_TAG_MESSAGE:-$(git tag -l --format='%(contents)' "$CI_COMMIT_TAG")}"
+    [ -n "$NOTES" ] || NOTES="PocketKnife $CI_COMMIT_TAG"
+    printf '%s\n' "$NOTES" > outputs/release_notes.txt
+
+# CI variable RELEASE_VERSION_PREFIX names the version line that may go to production (e.g. "1.0."), so a 1.1 meant for beta
+# can not be released by mistake. Store releases only (TAG_SUFFIX empty); a missing variable fails the release.
+.check_release_prefix: &check_release_prefix
+  - |
+    if [ -z "$TAG_SUFFIX" ]; then
+      [ -n "$RELEASE_VERSION_PREFIX" ] || { echo "CI variable RELEASE_VERSION_PREFIX is not set (e.g. 1.0.)"; exit 1; }
+      case "$VERSION_NAME" in
+        "$RELEASE_VERSION_PREFIX"*) echo "$VERSION_NAME is in the release line $RELEASE_VERSION_PREFIX" ;;
+        *) echo "$VERSION_NAME is not in the release line $RELEASE_VERSION_PREFIX (CI variable RELEASE_VERSION_PREFIX)"; exit 1 ;;
+      esac
+    fi
+
+# Pro AC21: a store release is never compiled unlocked. Fails before the build when PK_PRO_UNLOCKED is set anywhere (job, project or group variable).
+.assert_locked_env: &assert_locked_env
+  - if [ "${PK_PRO_UNLOCKED:-0}" != "0" ]; then echo "PK_PRO_UNLOCKED=$PK_PRO_UNLOCKED in a store release build"; exit 1; fi
+
+# Crash reporting: the Sentry client keys are CI variables (SENTRY_DSN_ANDROID / SENTRY_DSN_IOS), not in the source. shared/build.gradle.kts
+# compiles them in; a blank value would ship a build with Sentry silently off, so beta + release builds fail early without them.
+.assert_sentry_dsn_android: &assert_sentry_dsn_android
+  - '[ -n "$SENTRY_DSN_ANDROID" ] || { echo "CI variable SENTRY_DSN_ANDROID is not set"; exit 1; }'
+.assert_sentry_dsn_ios: &assert_sentry_dsn_ios
+  - '[ -n "$SENTRY_DSN_IOS" ] || { echo "CI variable SENTRY_DSN_IOS is not set"; exit 1; }'
+
+# fastlane (pinned in Gemfile.lock) with the runner's Homebrew Ruby; gems cached in vendor/bundle.
+.fastlane_env: &fastlane_env
+  - export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+  - export LANG=en_US.UTF-8
+  - export LC_ALL=en_US.UTF-8
+  - bundle config set --local path vendor/bundle
+  - bundle install --quiet
+
+.android_signing: &android_signing
+  - echo "$KEY_FILE_B64" | base64 -d > key.keystore
+
+.android_cleanup: &android_cleanup
+  - rm -f key.keystore local.properties service-account.json
+  - git config --local --remove-section filter.lfs 2>/dev/null || true
+
+# Beta + release tags, test stage (every build job waits for it): checks that need no build, so a wrong tag fails in a minute, not after
+# the builds. Store version codes for both (fastlane check_store_versions, read-only), release tags only: the tagged commit is on main.
+preflight:
+  stage: test
+  tags:
+    - ios_distribution   # has Ruby
+  rules: *only_beta_or_release
+  before_script:
+    - *fastlane_env
+  script:
+    - |
+      if [ "${CI_COMMIT_TAG%-beta}" = "$CI_COMMIT_TAG" ]; then
+        # The clone is shallow (GIT_DEPTH); main's history is small (no LFS objects).
+        if [ -f "$(git rev-parse --git-dir)/shallow" ]; then UNSHALLOW=--unshallow; else UNSHALLOW=; fi
+        git fetch --quiet --no-tags $UNSHALLOW origin +refs/heads/main:refs/remotes/origin/main
+        git merge-base --is-ancestor "$CI_COMMIT_SHA" origin/main || { echo "$CI_COMMIT_TAG ($CI_COMMIT_SHA) is not on main: store releases are tagged on main"; exit 1; }
+        echo "$CI_COMMIT_TAG is on main"
+      fi
+    - bundle exec fastlane check_store_versions
+
+build_beta_android:
+  stage: build
+  tags:
+    - android
+  rules: *only_beta
+  # AC21: one beta tag, two builds. The APK for Firebase is compiled with Pro unlocked (PK_PRO_UNLOCKED=1 inline below; never project-wide),
+  # the AAB for the Play internal track is locked so license testers buy with Play's test card.
+  before_script:
+    - *assert_sentry_dsn_android
+    - *fetch_lfs
+    - *android_env
+    - *android_signing
+    - *fetch_sentry_cli
+  script:
+    # signing config comes from env: KEY_STORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD (+ key.keystore written above)
+    # Locked AAB first (Play internal track), then the unlocked APK (Firebase). generateProConstants has the flag as an input, so the second
+    # run regenerates BuildConstants.kt and recompiles shared.
+    # ReleaseLockedTest (PK_RELEASE_CHECK=1) runs in the same Gradle call, so it tests the constants this AAB is compiled with.
+    - PK_PRO_UNLOCKED=0 PK_RELEASE_CHECK=1 ./gradlew :composeApp:bundleRelease :shared:testDebugUnitTest --tests "de.crysxd.pocketknife.feature.pro.ReleaseLockedTest" --no-daemon
+    - grep -q "proUnlocked = false" shared/build/generated/pro/commonMain/kotlin/de/crysxd/pocketknife/feature/pro/BuildConstants.kt
+    - mkdir -p outputs
+    - cp composeApp/build/outputs/bundle/release/composeApp-release.aab outputs/pocketknife-release.aab
+    - PK_PRO_UNLOCKED=1 ./gradlew :composeApp:assembleRelease --no-daemon
+    - grep -q "proUnlocked = true" shared/build/generated/pro/commonMain/kotlin/de/crysxd/pocketknife/feature/pro/BuildConstants.kt
+    - cp composeApp/build/outputs/apk/release/composeApp-release.apk outputs/pocketknife-release.apk
+    # R8 mapping: uploaded by the Sentry Gradle plugin inside the Gradle calls above; engine symbols:
+    - tools/crash/upload-symbols.sh android
+  after_script:
+    - *android_cleanup
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - outputs/pocketknife-release.apk
+      - outputs/pocketknife-release.aab
+
+.verify_android:
+  stage: verify
+  tags:
+    - android
+  before_script:
+    - *android_env
+  script:
+    - AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort | tail -n 1)
+    - VERSION_NAME=$("$AAPT" dump badging outputs/pocketknife-release.apk | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -n 1)
+    - echo "built $VERSION_NAME, tag $CI_COMMIT_TAG"
+    - if [ "${VERSION_NAME}${TAG_SUFFIX}" != "$CI_COMMIT_TAG" ]; then echo "$VERSION_NAME does not match tag $CI_COMMIT_TAG"; exit 1; fi
+    - *check_release_prefix
+    # The shipped binary: not debuggable, crash reporting on (Sentry starts only where pk_crash_reporting is true), debug entry off
+    # (pk_debug / pk_crash intent extras; on only with -PpkLocalRelease, which must never ship).
+    - if "$AAPT" dump badging outputs/pocketknife-release.apk | grep -q "application-debuggable"; then echo "APK is debuggable"; exit 1; fi
+    - RES=$("$AAPT" dump --values resources outputs/pocketknife-release.apk)
+    - echo "$RES" | grep -A1 "bool/pk_crash_reporting" | grep -q "(boolean) true" || { echo "pk_crash_reporting is not true"; exit 1; }
+    - echo "$RES" | grep -A1 "bool/pk_debug_entry" | grep -q "(boolean) false" || { echo "pk_debug_entry is not false"; exit 1; }
+  after_script:
+    - rm -f local.properties
+
+verify_beta_android:
+  extends: .verify_android
+  needs: [ "build_beta_android" ]
+  rules: *only_beta
+  variables:
+    TAG_SUFFIX: "-beta"
+
+deploy_beta_firebase_android:
+  stage: deploy
+  needs: [ "verify_beta_android", "build_beta_android" ]
+  tags:
+    - android
+  rules: *only_beta
+  before_script:
+    - *node_env
+    - *release_notes
+    - echo "$FIREBASE_SERVICE_ACCOUNT_B64" | base64 -d > service-account.json
+  script:
+    - export GOOGLE_APPLICATION_CREDENTIALS="$CI_PROJECT_DIR/service-account.json"
+    - npx --yes firebase-tools@14.27.0 appdistribution:distribute outputs/pocketknife-release.apk --app "$FIREBASE_APP_ID" --release-notes-file outputs/release_notes.txt --groups "pocketknife-beta"
+  after_script:
+    - rm -f service-account.json
+
+# Locked AAB to the Play internal track (license testers buy with Play's test card). Runs fastlane on the Mac runner that has Ruby; needs only
+# the Play service account key (CI PLAY_SERVICE_ACCOUNT_B64, else FIREBASE_SERVICE_ACCOUNT_B64: pocketknife-ci@ has Play release rights), no Android SDK. A new app needs its first AAB uploaded by hand in Play Console.
+deploy_beta_play_internal:
+  stage: deploy
+  needs: [ "verify_beta_android", "build_beta_android" ]
+  tags:
+    - ios_distribution
+  rules: *only_beta
+  before_script:
+    - *fastlane_env
+  script:
+    - bundle exec fastlane upload_play_internal
+
+# iOS: match (readonly) into a per-job keychain, archive + App Store export, dSYMs to Sentry. Needs `fastlane sync_certificates` once.
+# Shared by build_beta_ios and build_release_ios (both locked, same binary config).
+.build_ios:
+  stage: build
+  tags:
+    - ios_distribution
+  # AC21: iOS beta builds stay locked (no PK_PRO_UNLOCKED): the TestFlight binary is the one promoted to the App Store. Testers buy Pocket Knife Pro in
+  # the sandbox; the paywall detects the sandbox at run time and says nothing is charged (AC25).
+  before_script:
+    - *assert_sentry_dsn_ios
+    - *fetch_lfs
+    - *android_env   # Gradle (Kotlin/Native) still reads local.properties
+    - *fetch_xcodegen
+    - *fetch_sentry_cli
+    - *fastlane_env
+    - bundle exec fastlane ci_certificates
+  script:
+    - *before_xcode_build
+    - tools/version.sh
+    - (cd iosApp && xcodegen generate)
+    - bundle exec fastlane build_appstore
+    - grep -q "proUnlocked = false" shared/build/generated/pro/commonMain/kotlin/de/crysxd/pocketknife/feature/pro/BuildConstants.kt
+    - tools/crash/upload-symbols.sh ios "iosApp/outputs/pocketknife.xcarchive/dSYMs"
+  after_script:
+    - export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+    - bundle exec fastlane cleanup_certificates || true
+    # Xcode's Gradle build phase starts a daemon that keeps writing to .gradle-home; the next job's clone then fails
+    # with "rm: .gradle-home/caches: Directory not empty" (1.0.0-beta)
+    - ./gradlew --stop >/dev/null 2>&1 || true
+    - rm -f local.properties
+    - git config --local --remove-section filter.lfs 2>/dev/null || true
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - iosApp/outputs/pocketknife.ipa
+
+build_beta_ios:
+  extends: .build_ios
+  rules: *only_beta
+
+.verify_ios:
+  stage: verify
+  tags:
+    - ios
+  script:
+    - VERSION_NAME=$(unzip -p iosApp/outputs/pocketknife.ipa 'Payload/*.app/Info.plist' > "$CI_PROJECT_DIR/ipa-info.plist" && plutil -extract CFBundleShortVersionString raw -o - "$CI_PROJECT_DIR/ipa-info.plist")
+    - echo "built $VERSION_NAME, tag $CI_COMMIT_TAG"
+    - if [ "${VERSION_NAME}${TAG_SUFFIX}" != "$CI_COMMIT_TAG" ]; then echo "$VERSION_NAME does not match tag $CI_COMMIT_TAG"; exit 1; fi
+    - *check_release_prefix
+  after_script:
+    - rm -f ipa-info.plist
+
+verify_beta_ios:
+  extends: .verify_ios
+  needs: [ "build_beta_ios" ]
+  rules: *only_beta
+  variables:
+    TAG_SUFFIX: "-beta"
+
+# Internal TestFlight testers only (external needs beta review + public repo). Needs only the ASC API key, no signing.
+deploy_testflight_beta:
+  stage: deploy
+  needs: [ "verify_beta_ios", "build_beta_ios" ]
+  tags:
+    - ios_distribution
+  rules: *only_beta
+  before_script:
+    - *fastlane_env
+  script:
+    - bundle exec fastlane upload_testflight
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Store release: tag `x.y.z` rebuilds locked binaries, then App Store review with
+# automatic release after approval, and Play production with 100 % rollout. versions.plist VersionName must equal the tag and VersionCode must be
+# new (the beta of the same version used the previous one). The tag message needs an "Android:" and an "iOS:" section (store "What's New",
+# tools/release-notes.py); the build jobs check them first so a bad message fails before anything is built.
+# ---------------------------------------------------------------------------------------------------------------------------------
+
+build_release_android:
+  stage: build
+  tags:
+    - android
+  rules: *only_release
+  before_script:
+    - *release_notes
+    - python3 tools/release-notes.py android outputs/release_notes.txt
+    - *assert_locked_env
+    - *assert_sentry_dsn_android
+    - *fetch_lfs
+    - *android_env
+    - *android_signing
+    - *fetch_sentry_cli
+  script:
+    # Both locked (no PK_PRO_UNLOCKED, Pro AC21): AAB for Play, APK only for verify_release_android (aapt reads APKs).
+    # ReleaseLockedTest (PK_RELEASE_CHECK=1) in the same Gradle call: fails when these binaries would be compiled unlocked.
+    - PK_RELEASE_CHECK=1 ./gradlew :composeApp:bundleRelease :composeApp:assembleRelease :shared:testDebugUnitTest --tests "de.crysxd.pocketknife.feature.pro.ReleaseLockedTest" --no-daemon
+    - grep -q "proUnlocked = false" shared/build/generated/pro/commonMain/kotlin/de/crysxd/pocketknife/feature/pro/BuildConstants.kt
+    - cp composeApp/build/outputs/bundle/release/composeApp-release.aab outputs/pocketknife-release.aab
+    - cp composeApp/build/outputs/apk/release/composeApp-release.apk outputs/pocketknife-release.apk
+    - tools/crash/upload-symbols.sh android
+  after_script:
+    - *android_cleanup
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - outputs/pocketknife-release.apk
+      - outputs/pocketknife-release.aab
+
+verify_release_android:
+  extends: .verify_android
+  needs: [ "build_release_android" ]
+  rules: *only_release
+  variables:
+    TAG_SUFFIX: ""
+
+# Play production, 100 % rollout, release notes = "Android:" section. Always a completed release: sent for review and released automatically
+# after approval, unless managed publishing is on in Play Console (then it waits there under "Publishing overview").
+deploy_google_play:
+  stage: deploy
+  needs: [ "verify_release_android", "build_release_android" ]
+  tags:
+    - ios_distribution   # has Ruby (same as deploy_beta_play_internal)
+  rules: *only_release
+  before_script:
+    - *release_notes
+    - *fastlane_env
+  script:
+    - bundle exec fastlane upload_play_production
+
+build_release_ios:
+  extends: .build_ios
+  rules: *only_release
+  before_script:
+    - *release_notes
+    - python3 tools/release-notes.py ios outputs/release_notes.txt
+    - *assert_locked_env
+    - !reference [.build_ios, before_script]
+
+verify_release_ios:
+  extends: .verify_ios
+  needs: [ "build_release_ios" ]
+  rules: *only_release
+  variables:
+    TAG_SUFFIX: ""
+
+# Upload + "What's New" (iOS: section) + submit for review; released automatically after approval. Needs only the ASC API key, no signing.
+deploy_app_store:
+  stage: deploy
+  needs: [ "verify_release_ios", "build_release_ios" ]
+  tags:
+    - ios_distribution
+  rules: *only_release
+  before_script:
+    - *release_notes
+    - *fastlane_env
+  script:
+    - bundle exec fastlane upload_appstore

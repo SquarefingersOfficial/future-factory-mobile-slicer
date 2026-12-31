@@ -1,0 +1,21 @@
+{
+    "type": "machine",
+    "name": "Alpha One 0.4 nozzle",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_alpha_common",
+    "include": [
+        "Alpha tmpl A",
+        "Alpha tmpl B"
+    ],
+    "printer_model": "Alpha One",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "machine_end_gcode": "own",
+    "default_filament_profile": [
+        "Alpha PLA"
+    ],
+    "default_print_profile": "Alpha 0.20mm",
+    "future_unknown_key": "x"
+}

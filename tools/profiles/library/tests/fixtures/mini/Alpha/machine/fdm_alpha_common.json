@@ -1,0 +1,22 @@
+{
+    "type": "machine",
+    "name": "fdm_alpha_common",
+    "from": "system",
+    "instantiation": "false",
+    "printer_notes": "PRINTER_VENDOR_ALPHA\nPRINTER_MODEL_ONE\n",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "200x0",
+        "200x180",
+        "0x180"
+    ],
+    "printable_height": "180",
+    "gcode_flavor": "marlin2",
+    "support_multi_bed_types": "1",
+    "before_layer_change_gcode": "parent",
+    "machine_end_gcode": "parent",
+    "single_extruder_multi_material": "0"
+}

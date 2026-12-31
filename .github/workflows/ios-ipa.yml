@@ -1,0 +1,103 @@
+# Future Factory Mobile Slicer — compilation iOS non signee sur Mac gratuit GitHub Actions.
+# Fork Squarefingers de Pocket Knife (AGPL v3). Aucun secret : pas de cle Sentry, pas d'identifiant Apple.
+# Le .ipa produit est re-signe chez Mina par SideStore avec son identifiant Apple gratuit.
+name: iOS unsigned IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      # Multi deblocage (interrupteur prevu par l'auteur d'origine ; aussi actif par defaut dans le fork)
+      PK_PRO_UNLOCKED: "1"
+      GRADLE_USER_HOME: ${{ github.workspace }}/.gradle-home
+    steps:
+      - name: Recuperer le code (sans Git LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      # Les binaires du moteur Orca precompile (libs/) et les fixtures sont des
+      # pointeurs Git LFS herites du depot d'origine Pocket Knife ; les objets LFS
+      # ne sont pas heberges sur GitHub, donc un checkout lfs:true echouerait.
+      # On telecharge chaque binaire depuis le depot public d'origine sur GitLab,
+      # epingle au commit exact dont ce fork est issu, via l'endpoint raw (qui sert
+      # le contenu LFS reel, verifie), puis on controle taille et sha256 du pointeur.
+      - name: Telecharger le moteur precompile depuis le depot d'origine
+        run: |
+          BASE="https://gitlab.com/realoctoapp/pocketknife/-/raw/fb3ecb696b2d7f35960c0a5af4bb0c8c1e6ffc5b"
+          grep -rl 'git-lfs.github.com/spec' libs fixtures | while read -r f; do
+            oid=$(sed -n 's/^oid sha256://p' "$f")
+            size=$(sed -n 's/^size //p' "$f")
+            echo "Telechargement $f (taille attendue $size)"
+            curl -fsSL "$BASE/$f" -o "$f.tmp"
+            actual_size=$(stat -f%z "$f.tmp")
+            test "$actual_size" = "$size"
+            echo "$oid  $f.tmp" | shasum -a 256 -c -
+            mv "$f.tmp" "$f"
+          done
+          ls -lh libs/ios/PocketKnife.xcframework/ios-arm64/PocketKnife.framework/PocketKnife
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Outils (XcodeGen)
+        run: |
+          brew install xcodegen
+          xcodegen --version
+          ls -d /Applications/Xcode*.app || true
+          cat xcode_version
+
+      - name: Environnement Gradle
+        run: |
+          echo "sdk.dir=${ANDROID_HOME:-$HOME/Library/Android/sdk}" > local.properties
+          chmod +x gradlew
+
+      - name: Generer le projet Xcode
+        run: |
+          source tools/xcode_env.sh
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR"
+          xcodebuild -version
+          cd iosApp && xcodegen generate
+
+      - name: Compiler sans signature (appareil iOS)
+        run: |
+          source tools/xcode_env.sh
+          xcodebuild \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            build
+          grep -q "proUnlocked = true" shared/build/generated/pro/commonMain/kotlin/de/crysxd/pocketknife/feature/pro/BuildConstants.kt
+
+      - name: Emballer le .ipa non signe
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          echo "App: $APP"
+          test -n "$APP"
+          rm -rf Payload FutureFactoryMobileSlicer-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry FutureFactoryMobileSlicer-unsigned.ipa Payload
+          ls -lh FutureFactoryMobileSlicer-unsigned.ipa
+
+      - name: Publier l'artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FutureFactoryMobileSlicer-unsigned-ipa
+          path: FutureFactoryMobileSlicer-unsigned.ipa
+          retention-days: 14

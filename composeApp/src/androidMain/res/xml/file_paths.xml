@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- EditorViewModel copies G-code to share into cacheDir/editor/share -->
+    <cache-path name="share" path="editor/share/" />
+    <!-- 3MF exports: editor menu (editor/share-3mf) and Projects list (projects/share) -->
+    <cache-path name="share3mfEditor" path="editor/share-3mf/" />
+    <cache-path name="share3mfProjects" path="projects/share/" />
+    <!-- Files handed to OctoApp, cacheDir/octoapp/<id>/<name> (OctoApp handoff contract section 4) -->
+    <cache-path name="octoapp" path="octoapp/" />
+    <!-- App settings: the exported profile bundle, cacheDir/settings-export/ -->
+    <cache-path name="settingsExport" path="settings-export/" />
+    <!-- Bug reports: cacheDir/reports/data.zip (bug-reports spec AC9) -->
+    <cache-path name="reports" path="reports/" />
+</paths>

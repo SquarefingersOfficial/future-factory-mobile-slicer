@@ -1,0 +1,7 @@
+{
+    "type": "filament",
+    "name": "Alpha Unrestricted",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common"
+}

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "updatedAt": 1795000000000,
+  "printers": [
+    { "id": "voron350", "name": "Voron 2.4 350", "host": "moonraker", "family": "klipper", "model": null, "volume": { "x": 355, "y": 355, "z": 340 } },
+    { "id": "voron350-garage", "name": "Voron 2.4 garage", "host": "moonraker", "family": "klipper", "model": null, "volume": { "x": 350, "y": 350, "z": 340 } },
+    { "id": "ratrig500", "name": "RatRig V-Core 4 500", "host": "moonraker", "family": "klipper", "model": null, "volume": { "x": 500, "y": 500, "z": 500 } },
+    { "id": "voron02", "name": "Voron 0.2", "host": "moonraker", "family": "klipper", "model": null, "volume": { "x": 120, "y": 120, "z": 120 } },
+    { "id": "p2s", "name": "Bambu P2S", "host": "bambu", "family": "bambu", "model": "P2S", "volume": { "x": 256, "y": 256, "z": 256 } },
+    { "id": "bambu-new", "name": "Bambu (new model)", "host": "bambu", "family": "bambu", "model": null, "volume": null },
+    { "id": "mk4", "name": "Prusa MK4", "host": "octoprint", "family": "marlin", "model": null, "volume": { "x": 250, "y": 210, "z": 220 } },
+    { "id": "octo-default", "name": "Ender 3 (OctoPrint)", "host": "octoprint", "family": "marlin", "model": null, "volume": { "x": 200, "y": 200, "z": 200 }, "volumeIsDefault": true },
+    { "id": "octo-klipper", "name": "Klipper on OctoPrint", "host": "octoprint", "family": "klipper", "model": null, "volume": { "x": 235, "y": 235, "z": 250 } },
+    { "id": "cc1", "name": "Centauri Carbon", "host": "centauri", "family": "centauri", "model": "centauri", "volume": { "x": 256, "y": 256, "z": 256 } },
+    { "id": "cc2", "name": "Centauri Carbon 2", "host": "centauri2", "family": "centauri", "model": "centauri2", "volume": { "x": 256, "y": 256, "z": 256 } },
+    { "id": "no-profile", "name": "New printer", "host": "moonraker", "family": "klipper", "model": null, "volume": null, "futureField": "ignored by readers" }
+  ]
+}

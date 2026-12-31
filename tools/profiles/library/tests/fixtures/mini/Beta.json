@@ -1,0 +1,36 @@
+{
+    "name": "Beta Machines",
+    "version": "1",
+    "machine_model_list": [
+        {
+            "name": "Beta Two",
+            "sub_path": "machine/Beta Two.json"
+        }
+    ],
+    "machine_list": [
+        {
+            "name": "Beta Two 0.4 nozzle",
+            "sub_path": "machine/Beta Two 0.4 nozzle.json"
+        }
+    ],
+    "filament_list": [
+        {
+            "name": "fdm_filament_common",
+            "sub_path": "filament/fdm_filament_common.json"
+        },
+        {
+            "name": "Beta ABS",
+            "sub_path": "filament/Beta ABS.json"
+        },
+        {
+            "name": "Beta Dangling",
+            "sub_path": "filament/Beta Dangling.json"
+        }
+    ],
+    "process_list": [
+        {
+            "name": "Beta Process",
+            "sub_path": "process/Beta Process.json"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "type": "machine_model",
+    "name": "Beta Two",
+    "nozzle_diameter": "0.4",
+    "family": "Beta"
+}

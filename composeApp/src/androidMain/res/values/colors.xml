@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background of the dark Compose scheme (PeachDarkColorScheme); only the night theme uses it. -->
+    <color name="window_background_dark">#1A1210</color>
+</resources>

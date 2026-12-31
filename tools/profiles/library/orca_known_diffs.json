@@ -1,0 +1,128 @@
+[
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "auxiliary_fan",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "change_filament_gcode",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "machine_end_gcode",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "machine_max_jerk_z",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "machine_max_speed_e",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "machine_max_speed_z",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "machine_start_gcode",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "machine_tool_change_time",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "retract_before_wipe",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "retract_length_toolchange",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "retract_lift_below",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "thumbnails",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "z_hop_types",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "enable_filament_ramming",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "before_layer_change_gcode",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "machine_pause_gcode",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "layer_change_gcode",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ },
+ {
+  "kind": "machine",
+  "vendor": "Snapmaker",
+  "preset": "Snapmaker U1 (0.4+0.6 nozzle)",
+  "key": "nozzle_volume",
+  "reason": "patches.json: the upstream preset lacks the U1 values every sibling variant has"
+ }
+]

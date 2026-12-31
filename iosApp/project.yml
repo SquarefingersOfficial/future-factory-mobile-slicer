@@ -1,0 +1,148 @@
+# Source of truth for the Xcode project. Regenerate after changes: `cd iosApp && xcodegen generate`
+name: iosApp
+options:
+  bundleIdPrefix: com.squarefingers
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CODE_SIGN_STYLE: Automatic
+    # Fork Squarefingers : aucune equipe de developpement (compilation non signee, re-signature SideStore chez Mina)
+    DEVELOPMENT_TEAM: ""
+# Crash reporting: sentry-cocoa, MIT. Static product `Sentry`; no Play-Services-style closed parts.
+packages:
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    exactVersion: 9.33.0
+targets:
+  iosApp:
+    type: application
+    platform: iOS
+    sources:
+      - iosApp
+      # three.js plate canvas (web/, `npm run build`) → <bundle>/web
+      - path: ../web/dist/web
+        type: folder
+        buildPhase: resources
+      # profile library (tools/profiles/library) → <bundle>/library
+      - path: ../tools/profiles/dist/library
+        type: folder
+        buildPhase: resources
+      # Handy models (tools/models) → <bundle>/models
+      - path: ../tools/models/dist/models
+        type: folder
+        buildPhase: resources
+    # Version from versions.plist (tools/version.sh generates Version.xcconfig; CI verifies the tag against it)
+    configFiles:
+      Debug: Version.xcconfig
+      Release: Version.xcconfig
+    # Fork Squarefingers : pas d'entitlements (groupe d'app OctoApp retire, limite memoire augmentee retiree :
+    # incompatibles avec la signature gratuite SideStore ; a reevaluer si compte developpeur payant un jour).
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: Future Factory Mobile Slicer
+        # Export compliance: only OS-provided encryption (HTTPS), which is exempt
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIAppFonts: [Ubuntu-Regular.ttf, Ubuntu-Medium.ttf, Ubuntu-Bold.ttf]
+        # Background slicing: one continued-processing task per slice (IosBackgroundSlicing)
+        BGTaskSchedulerPermittedIdentifiers: [com.squarefingers.futurefactorymobileslicer.slice.*]
+        # OctoApp hand-off. `pocketknife://print-result` is OctoApp's return URL; `octoapp` / `octoapp-print` are probed with canOpenURL
+        # (OctoApp handoff contract sections 4, 5, 7).
+        CFBundleURLTypes:
+          - CFBundleURLName: com.squarefingers.futurefactorymobileslicer
+            CFBundleURLSchemes: [futurefactorymobileslicer, pocketknife] # pocketknife = retour OctoApp (contrat), pas un affichage
+        LSApplicationQueriesSchemes: [octoapp, octoapp-print]
+        # Files from other apps ("Open in", share sheet). We copy them (shared IncomingContentRouter), never edit in place.
+        # true: the Files app only hands a tapped file straight to an app that accepts it in place (security scoped URL);
+        # importFile still copies it and never touches the original.
+        LSSupportsOpeningDocumentsInPlace: true
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: 3D model
+            CFBundleTypeRole: Viewer
+            # Lets the Files app offer / open Future Factory Mobile Slicer for 3MF and STL without the share sheet, where iOS allows it.
+            LSHandlerRank: Owner
+            LSItemContentTypes: [public.standard-tesselated-geometry-format, org.3mf.model]
+          - CFBundleTypeName: Slicer profile
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - com.squarefingers.futurefactorymobileslicer.orca-printer
+              - com.squarefingers.futurefactorymobileslicer.orca-filament
+              - com.squarefingers.futurefactorymobileslicer.orca-bundle
+              - com.squarefingers.futurefactorymobileslicer.bbscfg
+              - com.squarefingers.futurefactorymobileslicer.bbsflmt
+          - CFBundleTypeName: JSON or ZIP profile
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.json, public.zip-archive]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.3mf.model
+            UTTypeDescription: 3MF model
+            UTTypeConformsTo: [public.data, public.3d-content]
+            UTTypeTagSpecification: {public.filename-extension: [3mf], public.mime-type: [model/3mf]}
+          - UTTypeIdentifier: com.squarefingers.futurefactorymobileslicer.orca-printer
+            UTTypeDescription: OrcaSlicer printer preset bundle
+            UTTypeConformsTo: [public.zip-archive]
+            UTTypeTagSpecification: {public.filename-extension: [orca_printer]}
+          - UTTypeIdentifier: com.squarefingers.futurefactorymobileslicer.orca-filament
+            UTTypeDescription: OrcaSlicer filament preset bundle
+            UTTypeConformsTo: [public.zip-archive]
+            UTTypeTagSpecification: {public.filename-extension: [orca_filament]}
+          - UTTypeIdentifier: com.squarefingers.futurefactorymobileslicer.orca-bundle
+            UTTypeDescription: OrcaSlicer preset bundle
+            UTTypeConformsTo: [public.zip-archive]
+            UTTypeTagSpecification: {public.filename-extension: [orca_bundle]}
+          - UTTypeIdentifier: com.squarefingers.futurefactorymobileslicer.bbscfg
+            UTTypeDescription: Bambu Studio printer preset bundle
+            UTTypeConformsTo: [public.zip-archive]
+            UTTypeTagSpecification: {public.filename-extension: [bbscfg]}
+          - UTTypeIdentifier: com.squarefingers.futurefactorymobileslicer.bbsflmt
+            UTTypeDescription: Bambu Studio filament preset bundle
+            UTTypeConformsTo: [public.zip-archive]
+            UTTypeTagSpecification: {public.filename-extension: [bbsflmt]}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.squarefingers.futurefactorymobileslicer
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework Shared -liconv -lc++"
+    # Debug scheme: StoreKit configuration for purchase tests when running from Xcode (Products.storekit; `simctl launch` ignores it).
+    scheme:
+      storeKitConfiguration: iosApp/Pro/Products.storekit
+      testTargets:
+        - iosAppTests
+    dependencies:
+      - package: Sentry
+      # Native engine (libslic3r), dynamic, embedded + signed
+      - framework: ../libs/ios/PocketKnife.xcframework
+        embed: true
+        codeSign: true
+    preBuildScripts:
+      - name: Compile Kotlin Framework
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+  # Hosted unit tests: StoreKitTest only works inside an XCTest process, so the StoreKit 2 adapter is verified here against Pro/Products.storekit
+  # (`xcodebuild test -scheme iosApp -only-testing:iosAppTests ...`).
+  iosAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - iosAppTests
+    dependencies:
+      - target: iosApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.squarefingers.futurefactorymobileslicer.tests
+        GENERATE_INFOPLIST_FILE: YES
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"

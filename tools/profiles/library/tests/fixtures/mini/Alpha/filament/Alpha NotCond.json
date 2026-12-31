@@ -1,0 +1,8 @@
+{
+    "type": "filament",
+    "name": "Alpha NotCond",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common",
+    "compatible_printers_condition": "printer_notes!~/.*PRINTER_MODEL_ONE.*/"
+}

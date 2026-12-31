@@ -1,0 +1,30 @@
+{
+    "name": "OrcaFilamentLibrary",
+    "version": "1",
+    "machine_model_list": [],
+    "machine_list": [],
+    "filament_list": [
+        {
+            "name": "fdm_filament_common",
+            "sub_path": "filament/fdm_filament_common.json"
+        },
+        {
+            "name": "OFL Generic PLA",
+            "sub_path": "filament/OFL Generic PLA.json"
+        },
+        {
+            "name": "OFL Listed",
+            "sub_path": "filament/OFL Listed.json"
+        },
+        {
+            "name": "OFL Cond",
+            "sub_path": "filament/OFL Cond.json"
+        }
+    ],
+    "process_list": [
+        {
+            "name": "OFL Process",
+            "sub_path": "process/OFL Process.json"
+        }
+    ]
+}

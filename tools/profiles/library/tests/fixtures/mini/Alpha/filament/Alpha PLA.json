@@ -1,0 +1,14 @@
+{
+    "type": "filament",
+    "name": "Alpha PLA",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_filament_common",
+    "compatible_printers": [
+        "Alpha One 0.4 nozzle"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "unknown_key_xyz": "1"
+}

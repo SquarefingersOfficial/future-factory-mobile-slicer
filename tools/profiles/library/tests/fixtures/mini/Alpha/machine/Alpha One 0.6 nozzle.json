@@ -1,0 +1,16 @@
+{
+    "type": "machine",
+    "name": "Alpha One 0.6 nozzle",
+    "from": "system",
+    "instantiation": "true",
+    "inherits": "fdm_alpha_common",
+    "printer_model": "Alpha One",
+    "nozzle_diameter": [
+        "0.6"
+    ],
+    "default_filament_profile": [
+        "Alpha PLA"
+    ],
+    "default_print_profile": "Alpha 0.20mm",
+    "single_extruder_multi_material": "1"
+}

@@ -1,0 +1,13 @@
+{
+ "dangling_compat_names": [
+  {
+   "kind": "filament",
+   "vendor": "Beta",
+   "preset": "Beta Dangling",
+   "name": "Nonexistent 0.4 nozzle"
+  }
+ ],
+ "bom_files": [
+  "Beta/process/Beta Process.json"
+ ]
+}

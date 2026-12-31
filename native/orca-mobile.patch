@@ -1,0 +1,252 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b55408d2..fba39c7e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -825,8 +825,11 @@ find_package(TBB REQUIRED)
+ # The Intel TBB library will use the std::exception_ptr feature of C++11.
+ # add_definitions(-DTBB_USE_CAPTURED_EXCEPTION=0)
+ 
++option(ORCA_MOBILE "Build only libslic3r for Android/iOS" OFF)
+ find_package(OpenSSL REQUIRED)
++if (NOT ORCA_MOBILE)
+ find_package(CURL REQUIRED)
++endif()
+ 
+ if (SLIC3R_GUI)
+     # LibDataChannel's installed export references its bundled dependencies,
+@@ -861,7 +864,9 @@ endif()
+ 
+ 
+ add_library(libcurl INTERFACE)
++if (NOT ORCA_MOBILE)
+ target_link_libraries(libcurl INTERFACE CURL::libcurl)
++endif()
+ 
+ find_package(ZLIB REQUIRED)
+ target_link_libraries(libcurl INTERFACE ZLIB::ZLIB)
+@@ -904,14 +909,18 @@ find_package(EXPAT 2.10.0 REQUIRED)
+ 
+ find_package(PNG REQUIRED)
+ 
++if (NOT ORCA_MOBILE)
+ set(OpenGL_GL_PREFERENCE "LEGACY")
+ find_package(OpenGL REQUIRED)
++endif()
+ 
+ if(APPLE AND CMAKE_VERSION VERSION_GREATER_EQUAL "4.0")
+     set(OPENGL_LIBRARIES "-framework OpenGL" CACHE STRING "OpenGL framework" FORCE)
+ endif()
+ 
++if (NOT ORCA_MOBILE)
+ find_package(glfw3 REQUIRED)
++endif()
+ 
+ # Find the Cereal serialization library
+ find_package(cereal REQUIRED)
+@@ -965,6 +974,7 @@ endforeach()
+ find_package(NLopt 1.4 REQUIRED)
+ 
+ # Use bundled Python from deps instead of system Python
++if (NOT ORCA_MOBILE)
+ set(_bundled_python_version "3.12.13")
+ set(_bundled_python_abi "312")
+ string(REGEX REPLACE "^([0-9]+\\.[0-9]+)\\..*$" "\\1" _bundled_python_version_short "${_bundled_python_version}")
+@@ -1043,6 +1053,7 @@ add_library(pybind11_embed INTERFACE)
+ target_link_libraries(pybind11_embed INTERFACE pybind11_headers Python3::Python)
+ target_compile_definitions(pybind11_embed INTERFACE PYBIND11_SIMPLE_GIL_MANAGEMENT)
+ add_library(pybind11::embed ALIAS pybind11_embed)
++endif() # NOT ORCA_MOBILE
+ 
+ 
+ if(SLIC3R_STATIC)
+@@ -1054,6 +1065,8 @@ find_package(OpenVDB 5.0 COMPONENTS openvdb)
+ if(OpenVDB_FOUND)
+     slic3r_remap_configs(IlmBase::Half RelWithDebInfo Release)
+     slic3r_remap_configs(Blosc::blosc RelWithDebInfo Release)
++elseif (ORCA_MOBILE)
++    message(WARNING "ORCA_MOBILE: building without OpenVDB (SLA hollowing disabled)")
+ else ()
+     message(FATAL_ERROR "OpenVDB could not be found with the bundled find module. "
+                    "You can try to specify the find module location of your "
+diff --git a/deps/GMP/GMP.cmake b/deps/GMP/GMP.cmake
+index 4f2beedb..f2d37af7 100644
+--- a/deps/GMP/GMP.cmake
++++ b/deps/GMP/GMP.cmake
+@@ -23,7 +23,13 @@ else ()
+     set(_gmp_ccflags "-O2 -DNDEBUG -fPIC -DPIC -Wall -Wmissing-prototypes -Wpointer-arith -pedantic -fomit-frame-pointer -fno-common")
+     set(_gmp_build_tgt "${CMAKE_SYSTEM_PROCESSOR}")
+ 
+-    if (APPLE)
++    if (ANDROID)
++        set(_gmp_ccflags "${_gmp_ccflags} --target=${CMAKE_C_COMPILER_TARGET} --sysroot=${CMAKE_SYSROOT}")
++        set(_gmp_build_tgt "--build=aarch64-apple-darwin")
++    elseif (IOS)
++        set(_gmp_ccflags "${_gmp_ccflags} -arch arm64 -isysroot ${CMAKE_OSX_SYSROOT} ${PK_IOS_MIN_FLAG}=${DEPLOYMENT_TARGET}")
++        set(_gmp_build_tgt --build=x86_64-apple-darwin --disable-assembly)
++    elseif (APPLE)
+         if (${CMAKE_SYSTEM_PROCESSOR} MATCHES "arm")
+             set(_gmp_build_arch aarch64)
+         else ()
+diff --git a/deps/OpenCV/OpenCV.cmake b/deps/OpenCV/OpenCV.cmake
+index cde76668..ade15adf 100644
+--- a/deps/OpenCV/OpenCV.cmake
++++ b/deps/OpenCV/OpenCV.cmake
+@@ -1,3 +1,9 @@
++set(_opencv_mobile_args "")
++if (IOS)
++    set(_opencv_mobile_args -DIOS=ON -DAPPLE_FRAMEWORK=OFF -DWITH_OBJC=OFF -DBUILD_opencv_objc=OFF)
++elseif (ANDROID)
++    set(_opencv_mobile_args -DBUILD_ANDROID_PROJECTS=OFF -DBUILD_ANDROID_EXAMPLES=OFF -DBUILD_ANDROID_SERVICE=OFF -DBUILD_KOTLIN_EXTENSIONS=OFF)
++endif ()
+ # Intel IPP / IPP-ICV is x86/x64 only — there is no ARM64 build, so enabling it
+ # leaves ~200 unresolved ippicv* externals at link time on Windows ARM64.
+ if (MSVC AND NOT "${DEPS_ARCH}" STREQUAL "arm64")
+@@ -94,6 +100,7 @@ orcaslicer_add_cmake_project(OpenCV
+        -DWITH_NGRAPH=OFF
+        -DBUILD_WITH_STATIC_CRT=OFF#set /MDd /MD
+        -DBUILD_LIST=core,imgcodecs,imgproc,world
++       ${_opencv_mobile_args}
+        -DBUILD_opencv_highgui=OFF
+        -DWITH_ADE=OFF
+        -DBUILD_opencv_world=ON
+diff --git a/deps/OpenSSL/OpenSSL.cmake b/deps/OpenSSL/OpenSSL.cmake
+index 971e2f1a..f11a1176 100644
+--- a/deps/OpenSSL/OpenSSL.cmake
++++ b/deps/OpenSSL/OpenSSL.cmake
+@@ -42,6 +42,16 @@ if(WIN32)
+     endif()
+     set(_make_cmd ${CMAKE_COMMAND} -E env ${_openssl_msvc_env} nmake)
+     set(_install_cmd ${CMAKE_COMMAND} -E env ${_openssl_msvc_env} nmake install_sw )
++elseif(ANDROID)
++    set(_conf_cmd env ANDROID_NDK_ROOT=${ANDROID_NDK} ANDROID_NDK_HOME=${ANDROID_NDK} PATH=${ANDROID_TOOLCHAIN_ROOT}/bin:$ENV{PATH} ./Configure -D__ANDROID_API__=26)
++    set(_cross_comp_prefix_line "")
++    set(_make_cmd env ANDROID_NDK_ROOT=${ANDROID_NDK} ANDROID_NDK_HOME=${ANDROID_NDK} PATH=${ANDROID_TOOLCHAIN_ROOT}/bin:$ENV{PATH} make -j${NPROC})
++    set(_install_cmd env ANDROID_NDK_ROOT=${ANDROID_NDK} ANDROID_NDK_HOME=${ANDROID_NDK} PATH=${ANDROID_TOOLCHAIN_ROOT}/bin:$ENV{PATH} make -j${NPROC} install_sw)
++elseif(IOS)
++    set(_conf_cmd ./Configure ${PK_IOS_MIN_FLAG}=${DEPLOYMENT_TARGET})
++    set(_cross_comp_prefix_line "")
++    set(_make_cmd make -j${NPROC})
++    set(_install_cmd make -j${NPROC} install_sw)
+ else()
+     if(APPLE)
+         set(_conf_cmd export MACOSX_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET} && ./Configure -mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET})
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index c8d882f2..ee801d54 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -12,6 +12,17 @@ add_subdirectory(dev-utils)
+ find_package(libnoise REQUIRED)
+ 
+ add_subdirectory(libslic3r)
++if (ORCA_MOBILE)
++    if (ORCA_MOBILE_TEST_SRC)
++        add_executable(slice_test ${ORCA_MOBILE_TEST_SRC})
++        target_link_libraries(slice_test PRIVATE libslic3r)
++        target_include_directories(slice_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
++    endif ()
++    if (ORCA_MOBILE_EXTRA_DIR)
++        add_subdirectory(${ORCA_MOBILE_EXTRA_DIR} ${CMAKE_BINARY_DIR}/mobile_extra)
++    endif ()
++    return()
++endif ()
+ 
+ if (SLIC3R_GUI)
+     add_subdirectory(glad)
+diff --git a/src/libslic3r/CMakeLists.txt b/src/libslic3r/CMakeLists.txt
+index 7713346b..a6c95742 100644
+--- a/src/libslic3r/CMakeLists.txt
++++ b/src/libslic3r/CMakeLists.txt
+@@ -14,7 +14,7 @@ if (MINGW)
+ endif ()
+ 
+ set(OpenVDBUtils_SOURCES "")
+-if (TARGET OpenVDB::openvdb)
++if (TARGET OpenVDB::openvdb AND OpenVDB_FOUND)
+     set(OpenVDBUtils_SOURCES OpenVDBUtils.cpp OpenVDBUtils.hpp)
+ endif()
+ 
+@@ -801,7 +801,7 @@ if (APPLE)
+     target_link_libraries(libslic3r PRIVATE ${FOUNDATION} ${MODELIO})
+ endif ()
+ 
+-if (TARGET OpenVDB::openvdb)
++if (TARGET OpenVDB::openvdb AND OpenVDB_FOUND)
+     target_link_libraries(libslic3r PRIVATE OpenVDB::openvdb)
+ endif()
+ 
+diff --git a/src/libslic3r/GCode.cpp b/src/libslic3r/GCode.cpp
+index 54b79507..b9b901a5 100644
+--- a/src/libslic3r/GCode.cpp
++++ b/src/libslic3r/GCode.cpp
+@@ -3446,6 +3446,8 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
+ 
+     DoExport::init_gcode_processor(print.config(), m_processor, print.get_layered_nozzle_group_result());
+     set_mass_locator(m_processor, print);
++    if (GCodeProcessor::s_ReserveMoves > m_processor.result().moves.size())
++        m_processor.result().moves.reserve(GCodeProcessor::s_ReserveMoves);
+     const bool is_bbl_printers = print.is_BBL_printer();
+     const bool skip_config_block = print.config().gcode_skip_config_block;
+     const WipeTowerType wipe_tower_type = print.wipe_tower_type();
+diff --git a/src/libslic3r/GCode/GCodeProcessor.cpp b/src/libslic3r/GCode/GCodeProcessor.cpp
+index 17866dfc..df2e2d93 100644
+--- a/src/libslic3r/GCode/GCodeProcessor.cpp
++++ b/src/libslic3r/GCode/GCodeProcessor.cpp
+@@ -195,6 +195,8 @@ const float GCodeProcessor::Wipe_Width = 0.05f;
+ const float GCodeProcessor::Wipe_Height = 0.05f;
+ 
+ bool GCodeProcessor::s_IsBBLPrinter = true;
++bool GCodeProcessor::s_SkipActualSpeedMoves = false;
++thread_local size_t GCodeProcessor::s_ReserveMoves = 0;
+ 
+ static void set_option_value(ConfigOptionFloats& option, size_t id, float value)
+ {
+@@ -8329,6 +8331,8 @@ void GCodeProcessor::calculate_time(GCodeProcessorResult& result, size_t keep_la
+         if (static_cast<PrintEstimatedStatistics::ETimeMode>(i) == PrintEstimatedStatistics::ETimeMode::Normal)
+             actual_speed_moves = std::move(machine.actual_speed_moves);
+     }
++    if (s_SkipActualSpeedMoves)
++        return;
+ 
+     // actual_speed_moves holds, per block in move order, the moves to insert before the block's move and then an
+     // entry without a position for that move; positioned entries after the last such entry are dropped.
+diff --git a/src/libslic3r/GCode/GCodeProcessor.hpp b/src/libslic3r/GCode/GCodeProcessor.hpp
+index 0a97a01f..c0c6b18c 100644
+--- a/src/libslic3r/GCode/GCodeProcessor.hpp
++++ b/src/libslic3r/GCode/GCodeProcessor.hpp
+@@ -670,6 +670,11 @@ inline constexpr float DEFAULT_FILAMENT_DENSITY = 1.245f;
+         static const float Wipe_Height;
+ 
+         static bool s_IsBBLPrinter;
++        // Mobile: skip the actual-speed vertices (preview only); they roughly triple result.moves on long prints.
++        static bool s_SkipActualSpeedMoves;
++        // Mobile: the caller's estimate of the move count. Reserved up front so the move list never grows by copying, as a copy holds
++        // both buffers and the freed one still counts against the iOS memory limit. 0 = grow as usual.
++        static thread_local size_t s_ReserveMoves;
+ 
+     private:
+         using AxisCoords = std::array<double, 4>;
+diff --git a/src/libslic3r/utils.cpp b/src/libslic3r/utils.cpp
+index 2b80550d..3de689a3 100644
+--- a/src/libslic3r/utils.cpp
++++ b/src/libslic3r/utils.cpp
+@@ -88,8 +88,11 @@
+ 		#include <sys/sysctl.h>
+ 	#endif
+ 	#ifdef __APPLE__
++		#include <TargetConditionals.h>
+ 		#include <mach/mach.h>
++		#if !TARGET_OS_IPHONE
+ 		#include <libproc.h>
++		#endif
+ 	#endif
+ 	#ifdef __linux__
+ 		#include <sys/stat.h>
+@@ -1640,6 +1643,8 @@ std::string get_process_name(int pid)
+ 	while (auto q = strchr(p + 1, '\\'))
+ 		p = q;
+ 	return decode_path(p);
++#elif defined(__APPLE__) && TARGET_OS_IPHONE
++	return {}; // no proc_pidpath on iOS
+ #elif defined __APPLE__
+ 	char pathbuf[PROC_PIDPATHINFO_MAXSIZE] = { 0 };
+ 	if (pid == 0) pid = ::getpid();

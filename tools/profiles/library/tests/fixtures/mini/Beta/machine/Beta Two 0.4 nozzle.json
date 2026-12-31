@@ -1,0 +1,20 @@
+{
+    "type": "machine",
+    "name": "Beta Two 0.4 nozzle",
+    "from": "system",
+    "instantiation": "true",
+    "printer_model": "Beta Two",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printer_notes": "PRINTER_MODEL_TWO",
+    "default_bed_type": "4",
+    "printable_area": [
+        "0x0",
+        "100x0",
+        "100x100",
+        "0x100"
+    ],
+    "printable_height": "100",
+    "gcode_flavor": "klipper"
+}

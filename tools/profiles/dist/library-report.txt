@@ -1,0 +1,356 @@
+PocketKnife profile library report (Orca 2.5.5, format 1)
+source tree sha256: 65f36e1828d84208c4ce22f918990dc2a4a4bf2631eb6dc73a1a32d238cfd666
+
+Counts: vendors 73, model 476, machine 1533, filament 9643, process 3910, variants 1248
+Files:
+  pack.jsonl       19189075 bytes
+  presets.json      1745923 bytes
+  printers.json      681619 bytes
+  compat.json        190187 bytes
+  defaults.json       23709 bytes
+
+vendors: +1 -0
+  + Namma
+models: +18 -0
+  + ('Namma', 'Namma ANA 300 HT')
+  + ('Namma', 'Namma ANA 300G')
+  + ('Namma', 'Namma ANA 300X')
+  + ('Namma', 'Namma ANA 300X COPY MODE')
+  + ('Namma', 'Namma ANA 300X MIRROR MODE')
+  + ('Namma', 'Namma ANA 300X V2')
+  + ('Namma', 'Namma ANA 300X V2 COPY MODE')
+  + ('Namma', 'Namma ANA 300X V2 MIRROR MODE')
+  + ('Namma', 'Namma ANA 600X')
+  + ('Namma', 'Namma ANA 600X COPY MODE')
+  + ('Namma', 'Namma ANA 600X MIRROR MODE')
+  + ('Namma', 'Namma EVA 1000 - 3DF05')
+  + ('Namma', 'Namma EVA 1000 - 3DF09')
+  + ('Namma', 'Namma EVA 1000 - 3DP25')
+  + ('Namma', 'Namma EVA 500 - 3DF05')
+  + ('Namma', 'Namma EVA 500 - 3DF09')
+  + ('Namma', 'Namma EVA 500 - 3DP25')
+  + ('Namma', 'Namma Lucy 300Y')
+variants: +47 -0
+  + ('Namma', 'Namma ANA 300 HT', 'Namma ANA 300 HT 0.4 nozzle')
+  + ('Namma', 'Namma ANA 300 HT', 'Namma ANA 300 HT 0.6 nozzle')
+  + ('Namma', 'Namma ANA 300 HT', 'Namma ANA 300 HT 0.8 nozzle')
+  + ('Namma', 'Namma ANA 300G', 'Namma ANA 300G 0.4 nozzle')
+  + ('Namma', 'Namma ANA 300G', 'Namma ANA 300G 0.6 nozzle')
+  + ('Namma', 'Namma ANA 300G', 'Namma ANA 300G 0.8 nozzle')
+  + ('Namma', 'Namma ANA 300X', 'Namma ANA 300X 0.4 nozzle')
+  + ('Namma', 'Namma ANA 300X', 'Namma ANA 300X 0.6 nozzle')
+  + ('Namma', 'Namma ANA 300X', 'Namma ANA 300X 0.8 nozzle')
+  + ('Namma', 'Namma ANA 300X COPY MODE', 'Namma ANA 300X 0.4 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 300X COPY MODE', 'Namma ANA 300X 0.6 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 300X MIRROR MODE', 'Namma ANA 300X 0.4 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma ANA 300X MIRROR MODE', 'Namma ANA 300X 0.6 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma ANA 300X V2', 'Namma ANA 300X V2 0.4 nozzle')
+  + ('Namma', 'Namma ANA 300X V2', 'Namma ANA 300X V2 0.6 nozzle')
+  + ('Namma', 'Namma ANA 300X V2', 'Namma ANA 300X V2 0.8 nozzle')
+  + ('Namma', 'Namma ANA 300X V2 COPY MODE', 'Namma ANA 300X V2 0.4 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 300X V2 COPY MODE', 'Namma ANA 300X V2 0.6 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 300X V2 MIRROR MODE', 'Namma ANA 300X V2 0.4 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma ANA 300X V2 MIRROR MODE', 'Namma ANA 300X V2 0.6 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma ANA 600X', 'Namma ANA 600X 0.4 nozzle')
+  + ('Namma', 'Namma ANA 600X', 'Namma ANA 600X 0.6 nozzle')
+  + ('Namma', 'Namma ANA 600X', 'Namma ANA 600X 0.8 nozzle')
+  + ('Namma', 'Namma ANA 600X', 'Namma ANA 600X 1.0 nozzle')
+  + ('Namma', 'Namma ANA 600X COPY MODE', 'Namma ANA 600X 0.4 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 600X COPY MODE', 'Namma ANA 600X 0.6 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 600X COPY MODE', 'Namma ANA 600X 0.8 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 600X COPY MODE', 'Namma ANA 600X 1.0 nozzle - COPY MODE')
+  + ('Namma', 'Namma ANA 600X MIRROR MODE', 'Namma ANA 600X 0.4 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma ANA 600X MIRROR MODE', 'Namma ANA 600X 0.6 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma ANA 600X MIRROR MODE', 'Namma ANA 600X 0.8 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma ANA 600X MIRROR MODE', 'Namma ANA 600X 1.0 nozzle - MIRROR MODE')
+  + ('Namma', 'Namma EVA 1000 - 3DF05', 'Namma EVA 1000 - 3DF05 - 0.4 nozzle')
+  + ('Namma', 'Namma EVA 1000 - 3DF05', 'Namma EVA 1000 - 3DF05 - 0.6 nozzle')
+  + ('Namma', 'Namma EVA 1000 - 3DF05', 'Namma EVA 1000 - 3DF05 - 0.8 nozzle')
+  + ('Namma', 'Namma EVA 1000 - 3DF09', 'Namma EVA 1000 - 3DF09 - 1.2 nozzle')
+  + ('Namma', 'Namma EVA 1000 - 3DF09', 'Namma EVA 1000 - 3DF09 - 2.5 nozzle')
+  + ('Namma', 'Namma EVA 1000 - 3DP25', 'Namma EVA 1000 - 3DP25 - 3.0 nozzle')
+  + ('Namma', 'Namma EVA 500 - 3DF05', 'Namma EVA 500 - 3DF05 - 0.4 nozzle')
+  + ('Namma', 'Namma EVA 500 - 3DF05', 'Namma EVA 500 - 3DF05 - 0.6 nozzle')
+  + ('Namma', 'Namma EVA 500 - 3DF05', 'Namma EVA 500 - 3DF05 - 0.8 nozzle')
+  + ('Namma', 'Namma EVA 500 - 3DF09', 'Namma EVA 500 - 3DF09 - 1.2 nozzle')
+  + ('Namma', 'Namma EVA 500 - 3DF09', 'Namma EVA 500 - 3DF09 - 2.5 nozzle')
+  + ('Namma', 'Namma EVA 500 - 3DP25', 'Namma EVA 500 - 3DP25 - 3.0 nozzle')
+  + ('Namma', 'Namma Lucy 300Y', 'Namma Lucy 300Y 0.4 nozzle')
+  + ('Namma', 'Namma Lucy 300Y', 'Namma Lucy 300Y 0.6 nozzle')
+  + ('Namma', 'Namma Lucy 300Y', 'Namma Lucy 300Y 0.8 nozzle')
+presets model: +18 -0
+presets machine: +50 -0
+presets filament: +569 -0
+presets process: +111 -0
+
+Stripped keys unknown to the pinned engine (P2): 221 keys, 14629 occurrences
+     694  epoxy_resin_plate_temp
+     694  epoxy_resin_plate_temp_initial_layer
+     674  material_flow_dependent_temperature
+     595  pre_start_fan_time
+     554  material_flow_temp_graph
+     543  cool_cds_fan_start_at_height
+     484  cool_special_cds_fan_speed
+     394  enable_special_area_additional_cooling_fan
+     332  impact_strength_z
+     296  customized_plate_temp
+     296  customized_plate_temp_initial_layer
+     287  tree_support_adaptive_layer_height
+     285  counter_coef_2
+     285  counter_coef_3
+     284  counter_limit_max
+     265  hole_coef_3
+     261  hole_coef_2
+     248  tree_support_branch_diameter_double_wall
+     247  counter_limit_min
+     245  hole_limit_min
+     241  bed_type
+     235  hole_limit_max
+     203  additional_cooling_fan_speed_unseal
+     169  enable_height_slowdown
+     169  slowdown_end_acc
+     169  slowdown_end_height
+     165  ironing_support_layer
+     165  minimum_support_area
+     165  support_xy_overrides_z
+     161  slowdown_end_speed
+     161  slowdown_start_acc
+     161  slowdown_start_speed
+     155  acceleration_limit_mess_enable
+     155  speed_limit_to_height_enable
+     153  slowdown_start_height
+     148  box_temperature_range_high
+     137  travel_short_distance_acceleration
+     136  vertical_shell_speed
+     123  acceleration_limit_mess
+     122  speed_limit_to_height
+     110  prime_tower_enhance_type
+     109  ai_infill
+      85  fan_min_speed_BRASS
+      84  fan_max_speed_BRASS
+      83  fan_min_speed_HS
+      83  nozzle_temperature_BRASS
+      83  nozzle_temperature_HS
+      82  fan_max_speed_HS
+      81  nozzle_temperature_initial_layer_HS
+      80  fan_cooling_layer_time_BRASS
+      80  nozzle_temperature_initial_layer_BRASS
+      79  fan_cooling_layer_time_HS
+      79  slow_down_layer_time_BRASS
+      76  filament_scarf_seam_type
+      75  filament_scarf_gap
+      75  slow_down_layer_time_HS
+      72  filament_scarf_height
+      68  override_process_overhang_speed
+      57  smooth_speed_discontinuity_area
+      56  filament_scarf_length
+      55  box_temperature
+      55  box_temperature_range_low
+      55  machine_LED_light_exist
+      55  machine_platform_motion_enable
+      54  filament_retract_length
+      54  filament_retract_speed
+      52  prime_tower_position_type
+      48  end_gcode
+      48  start_gcode
+      44  creality_flush_time
+      43  lattice_angle_1
+      43  lattice_angle_2
+      42  filament_spool_weight
+      39  inital_layer_height
+      38  filament_overhang_4_4_speed
+      36  wall_count
+      35  filament_overhang_2_4_speed
+      35  filament_overhang_3_4_speed
+      34  filament_overhang_totally_speed
+      34  monotonic_travel_into_wall
+      31  initial_layer_infill_line_width
+      29  circle_compensation_speed
+      29  counter_coef_1
+      29  diameter_limit
+      29  hole_coef_1
+      28  model
+      28  overhang_threshold_participating_cooling
+      28  thumbnail
+      27  retract_on_top_layer
+      25  machine_ptc_exist
+      22  filament_bridge_speed
+      21  extruders_count
+      19  bed_texture
+      19  support_box_temp_control
+      18  filament_color
+      17  filament_enable_overhang_speed
+      17  filament_overhang_1_4_speed
+      17  prime_tower_max_speed
+      14  activate_chamber_layer
+      14  disable_fan_first_layers
+      14  filament_retract_layer_change
+      13  _comment
+      13  bridge_infill_acceleration
+      13  initial_travel_speed
+      13  slow_layers_count
+      13  thumbnails_internal
+      13  thumbnails_internal_switch
+      12  color_bed_exclude_area
+      12  machine_tech
+      12  model_id
+      10  fan_p2_speed_before_x_layers
+       9  printer_flush_multiplier
+       8  nozzle_count
+       7  bed_model
+       7  bed_texture_area
+       6  default_materials
+       6  filament_metal_stickiness
+       6  is_support_multi_box
+       6  keep_fan_always_on
+       6  toolchange_gcode
+       5  box_id
+       5  extruder_height_gap
+       5  idle_temperture
+       5  is_support_3mf
+       5  is_support_timelapse
+       5  support_wall_loops
+       5  temp_max
+       5  temp_min
+       5  temperture_vitrification
+       5  top_surface_flow_ratio
+       4  fan_speed_after_x_layers
+       4  filament_long_retractions_when_ec
+       4  filament_retraction_distances_when_ec
+       4  multicolor_method
+       4  support_multi_filament
+       3  auto_toolchange_command
+       3  enable_support_ironing
+       3  enable_volume_fan
+       3  fan_p2_after_x_layers
+       3  fan_p2_before_x_layers
+       3  filament_change_lift_type
+       3  filament_velocity_adaptation_factor
+       3  inital_travel_speed
+       3  is_support_mqtt
+       3  no_slow_down_for_cooling_on_outwalls
+       3  print_in_clockwise
+       3  shape
+       3  sparse_infill_lattice_angle_1
+       3  sparse_infill_lattice_angle_2
+       3  support_ironing_direction
+       3  support_ironing_inset
+       3  support_ironing_speed
+       3  z_direction_outwall_speed_continuous
+       2  accel_to_decel
+       2  avoid_crossing_wall_includes_support
+       2  circle_compensation_manual_offset
+       2  detect_floating_vertical_shell
+       2  enable_circle_compensation
+       2  filament_extruder_id
+       2  filament_support_printable
+       2  filament_toolchange_time
+       2  infill_instead_top_bottom_surfaces
+       2  infill_layer_acceleration
+       2  infill_rotate_step
+       2  is_support_polar_cooler
+       2  locked_skeleton_infill_pattern
+       2  locked_skin_infill_pattern
+       2  machine_max_feedrate_e
+       2  machine_max_feedrate_x
+       2  machine_max_feedrate_y
+       2  machine_max_feedrate_z
+       2  override_filament_scarf_seam_setting
+       2  prime_tower_lift_height
+       2  prime_tower_lift_speed
+       2  seam_placement_away_from_overhangs
+       2  seam_slope_gap
+       2  support_material_synchronize_layers
+       2  support_wan_network
+       1  ams_filament_load_time_ams
+       1  ams_filament_load_time_ams_lite
+       1  ams_filament_load_time_n3f_s
+       1  ams_filament_unload_time_ams
+       1  ams_filament_unload_time_ams_lite
+       1  ams_filament_unload_time_n3f_s
+       1  apply_top_surface_compensation
+       1  auto_disable_filter_on_overheat
+       1  bed_heat_soak_area
+       1  bed_shape
+       1  cooling_perimeter_transition_distance
+       1  cooling_slowdown_logic
+       1  default_ams_type
+       1  default_wipe_tower_pos
+       1  embedding_wall_into_infill
+       1  enable_filament_mapping
+       1  external_perimeter_speed
+       1  family
+       1  filament_contact_safe
+       1  filament_emission_safe
+       1  filament_flow_ratio_initial_layer
+       1  filament_ingredients_safe
+       1  filament_swap_gcode
+       1  fins_extrude_safe_temp
+       1  first_layer_jerk
+       1  first_layer_temperature
+       1  gap_fill_enabled
+       1  ineternal_bridge_speed
+       1  is_artillery
+       1  is_support_air_condition
+       1  is_support_bed_leveling_force
+       1  layer_heigth
+       1  layer_time_smoothing
+       1  layer_time_smoothing_threshold
+       1  pause_gcode
+       1  remaining_times
+       1  shrink_ratio
+       1  skirt_per_object
+       1  slow_down_curled_perimeters
+       1  support_interface_bottom_spacing
+       1  thic_birdges
+       1  tree_hybrid_cross_height
+       1  unprintable_filament_types
+Legacy keys renamed before the strip (handle_legacy): 16 keys, 1790 occurrences; 1014 dropped (new key present or erased by Orca)
+     485  chamber_temperatures -> renamed, 0 dropped
+     447  wall_infill_order -> renamed, 52 dropped
+     206  solid_infill_filament -> renamed, 0 dropped
+     206  wall_filament -> renamed, 0 dropped
+     201  sparse_infill_filament -> renamed, 5 dropped
+      85  rotate_solid_infill_direction -> renamed, 2 dropped
+      59  wipe_tower_extruder -> renamed, 0 dropped
+      22  extruder_clearance_max_radius -> renamed, 0 dropped
+      15  prime_tower_extra_rib_length -> renamed, 0 dropped
+      15  prime_tower_fillet_wall -> renamed, 0 dropped
+      15  prime_tower_rib_wall -> renamed, 0 dropped
+      15  prime_tower_rib_width -> renamed, 0 dropped
+       7  thumbnail_size -> renamed, 0 dropped
+       6  machine_switch_extruder_time -> renamed, 0 dropped
+       4  wall_infill_order (also sets is_infill_first) -> renamed, 0 dropped
+       2  sparse_infill_anchor -> renamed, 0 dropped
+     380  support_object_xy_distance -> erased by Orca (percent value / dropped legacy key)
+     363  support_interface_speed -> erased by Orca (percent value / dropped legacy key)
+     144  initial_layer_speed -> erased by Orca (percent value / dropped legacy key)
+      34  internal_solid_infill_speed -> erased by Orca (percent value / dropped legacy key)
+      34  top_surface_speed -> erased by Orca (percent value / dropped legacy key)
+
+Compatibility: 171 presets with a condition; shapes used:
+     171  and
+     171  nozzle_diameter[0]==
+      37  printer_notes!~
+     171  printer_notes=~
+       2  single_extruder_multi_material
+compatible_prints(_condition) ignored in v1 (P4): 15 presets
+Known issues hit (P3): 1 dangling names skipped, 5 BOM files read as utf-8-sig
+  dangling ('process', 'TwoTrees', 'fdm_process_TwoTrees_common', 'TwoTrees SP-5 0.4 nozzle')
+  BOM BenFab/process/fdm_process_benfab_04020.json
+  BOM BenFab/process/fdm_process_benfab_06030.json
+  BOM BenFab/process/fdm_process_benfab_08040.json
+  BOM BenFab/process/fdm_process_benfab_10050.json
+  BOM BenFab/process/fdm_process_benfab_common.json
+Patched presets (patches.json): 1
+  machine Snapmaker/Snapmaker U1 (0.4+0.6 nozzle): 18 keys
+Warnings: 4 unlisted files
+  unlisted file: BBL/filament/filament_id_map.json
+  unlisted file: BBL/filament/filament_name_map.json
+  unlisted file: BBL/filament/filaments_color_codes.json
+  unlisted file: BBL/filament/support_recommended_params.json
+Models without an instantiable variant (not in printers.json): 1
+  Wanhao France/D12 500 PRO M2 DIRECT
+not_support_bed_type names matching no plate (ignored): 2
+  Artillery/Artillery M1 Pro: 'Smooth PEI Plate'
+  BBL/Bambu Lab H2C: 'Smooth PEI Plate / High Temp Plate'

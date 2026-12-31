@@ -1,0 +1,7 @@
+{
+    "type": "machine",
+    "name": "Alpha tmpl B",
+    "from": "system",
+    "instantiation": "false",
+    "machine_start_gcode": "B"
+}

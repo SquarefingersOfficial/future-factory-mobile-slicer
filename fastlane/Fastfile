@@ -1,0 +1,206 @@
+# PocketKnife beta + release lanes: TestFlight / App Store, Play internal track, store releases for x.y.z tags. App Store only, no ad hoc, no extensions.
+# The runner is shared with other projects: own keychain name per job, never the default keychain.
+BUNDLE_ID = "de.crysxd.pocketknife"
+PROFILE = "match AppStore #{BUNDLE_ID}"
+KEYCHAIN_NAME = "pocketknife-ci-#{ENV.fetch('CI_JOB_ID', 'local')}.keychain"
+KEYCHAIN_PASSWORD = ENV.fetch("MATCH_KEYCHAIN_PASSWORD", ENV["MATCH_PASSWORD"] || "")
+ARCHIVE = "iosApp/outputs/pocketknife.xcarchive"
+
+def asc_api_key
+  app_store_connect_api_key(
+    key_id: ENV["APP_STORE_CONNECT_API_KEY_ID"],
+    issuer_id: ENV["APP_STORE_CONNECT_ISSUER_ID"],
+    key_content: ENV["APP_STORE_CONNECT_API_KEY"],
+    is_key_content_base64: true
+  )
+end
+
+# Local, once (and when the certificate / profile must be renewed): creates certificate + profile, pushes them encrypted to the match repo.
+lane :sync_certificates do
+  match(type: "appstore", api_key: asc_api_key, readonly: false)
+end
+
+lane :ci_certificates do
+  create_keychain(
+    name: KEYCHAIN_NAME,
+    password: KEYCHAIN_PASSWORD,
+    default_keychain: false,
+    unlock: true,
+    timeout: 3600,
+    add_to_search_list: true
+  )
+  match(type: "appstore", api_key: asc_api_key, readonly: true, keychain_name: KEYCHAIN_NAME, keychain_password: KEYCHAIN_PASSWORD)
+end
+
+lane :cleanup_certificates do
+  delete_keychain(name: KEYCHAIN_NAME)
+rescue StandardError
+  nil
+end
+
+# Archive + App Store export. Version comes from iosApp/Version.xcconfig (tools/version.sh). Manual signing is set on the app target only
+# (xcargs would also hit the Sentry Swift package, which cannot take a provisioning profile).
+lane :build_appstore do
+  team = ENV.fetch("APP_STORE_TEAM_ID", "WTA5TCNRZ4")
+  update_code_signing_settings(
+    use_automatic_signing: false,
+    path: "iosApp/iosApp.xcodeproj",
+    targets: ["iosApp"],
+    team_id: team,
+    code_sign_identity: "Apple Distribution",
+    profile_name: PROFILE
+  )
+  gym(
+    project: "iosApp/iosApp.xcodeproj",
+    scheme: "iosApp",
+    configuration: "Release",
+    archive_path: ARCHIVE,
+    output_directory: "iosApp/outputs",
+    output_name: "pocketknife",
+    export_method: "app-store",
+    export_options: {
+      signingStyle: "manual",
+      teamID: team,
+      uploadSymbols: false, # symbols go to Sentry, not Apple
+      manageAppVersionAndBuildNumber: false,
+      provisioningProfiles: { BUNDLE_ID => PROFILE }
+    }
+  )
+end
+
+# Internal testers only (external TestFlight needs beta review + public repo).
+lane :upload_testflight do
+  begin
+    upload_to_testflight(
+      api_key: asc_api_key,
+      ipa: "iosApp/outputs/pocketknife.ipa",
+      distribute_external: false,
+      skip_waiting_for_build_processing: true
+    )
+  rescue => e
+    # altool prints a harmless "Failed to create URL for 'CDUploaderStateInfoResumeFilePath'" ERROR line even when it reports
+    # "UPLOAD SUCCEEDED with no errors"; fastlane then fails the lane (1.0.0-beta). Only that case is accepted, and only
+    # if App Store Connect really has the build.
+    raise e unless e.message.include?("CDUploaderStateInfoResumeFilePath")
+    version = get_info_plist_value(path: "versions.plist", key: "VersionName")
+    latest = latest_testflight_build_number(api_key: asc_api_key, app_identifier: "de.crysxd.pocketknife", version: version)
+    UI.important("altool resume-file error ignored; App Store Connect has build #{latest} for #{version || 'the latest version'}")
+  end
+end
+
+PROJECT_ROOT = File.expand_path("..", __dir__) # plain Ruby in the Fastfile runs inside fastlane/, actions run in the project root
+PACKAGE_NAME = "de.crysxd.pocketknife"
+
+def play_json_key
+  require "base64"
+  # The Firebase CI account pocketknife-ci@ also has release rights in Play Console: its key is reused unless a separate
+  # PLAY_SERVICE_ACCOUNT_B64 is set.
+  Base64.decode64(ENV["PLAY_SERVICE_ACCOUNT_B64"] || ENV.fetch("FIREBASE_SERVICE_ACCOUNT_B64"))
+end
+
+# Store "What's New" text of a release tag: the platform section of the tag message (tools/release-notes.py).
+def release_notes(platform)
+  notes = sh("python3", File.join(PROJECT_ROOT, "tools/release-notes.py"), platform, File.join(PROJECT_ROOT, "outputs/release_notes.txt"), log: false).strip
+  UI.user_error!("No #{platform} release notes") if notes.empty?
+  notes
+end
+
+# Preflight for beta + release tags (CI job preflight, before anything is built): versions.plist VersionCode must be higher than every version
+# code on any Play track and every build number on App Store Connect, both stores reject a repeat only after a full build otherwise.
+# Read-only (Play: track queries; ASC: build list).
+lane :check_store_versions do
+  code = Integer(get_info_plist_value(path: "versions.plist", key: "VersionCode"))
+  play = %w[internal production alpha beta].flat_map do |track|
+    google_play_track_version_codes(package_name: PACKAGE_NAME, track: track, json_key_data: play_json_key)
+  rescue StandardError => e
+    # alpha / beta may not exist for this app; internal + production must answer (an auth error must not pass the check)
+    raise e unless %w[alpha beta].include?(track)
+    UI.important("Play track #{track}: #{e.message.lines.first&.strip}")
+    []
+  end
+  asc = latest_testflight_build_number(api_key: asc_api_key, app_identifier: BUNDLE_ID, initial_build_number: 0).to_i
+  highest = { "Google Play" => play.map(&:to_i).max || 0, "App Store Connect" => asc }
+  UI.message("VersionCode #{code}; highest in the stores: #{highest}")
+  taken = highest.select { |_, value| value >= code }
+  unless taken.empty?
+    UI.user_error!("VersionCode #{code} is not higher than #{taken.map { |store, value| "#{store} (#{value})" }.join(' and ')}: bump it in versions.plist")
+  end
+end
+
+# Play internal track (Pro AC21: the locked AAB of build_beta_android). Key: CI PLAY_SERVICE_ACCOUNT_B64 (service account JSON, base64) of a
+# service account invited in Play Console with release rights for de.crysxd.pocketknife. PLAY_RELEASE_STATUS: "completed" (default) or
+# "draft" (needed while the Play app itself is still a draft: "Only releases with status draft may be created on draft app").
+lane :upload_play_internal do
+  upload_to_play_store(
+    package_name: PACKAGE_NAME,
+    track: "internal",
+    aab: "outputs/pocketknife-release.aab",
+    json_key_data: play_json_key,
+    release_status: ENV.fetch("PLAY_RELEASE_STATUS", "completed"),
+    skip_upload_apk: true,
+    skip_upload_metadata: true,
+    skip_upload_changelogs: true,
+    skip_upload_images: true,
+    skip_upload_screenshots: true
+  )
+end
+
+# Release tag x.y.z: locked AAB of build_release_android to production, 100 % rollout. Release notes = "Android:" section of the
+# tag message, written for both Play listing languages (en-GB = app default, en-US). Always "completed": Google releases it to all users
+# right after review. PLAY_RELEASE_STATUS (internal track only) is ignored here on purpose, a store release must never stay a draft.
+lane :upload_play_production do
+  notes = release_notes("android")
+  metadata = File.join(PROJECT_ROOT, "outputs/play-metadata")
+  %w[en-GB en-US].each do |language|
+    dir = File.join(metadata, language, "changelogs")
+    FileUtils.mkdir_p(dir)
+    File.write(File.join(dir, "default.txt"), notes)
+  end
+  upload_to_play_store(
+    package_name: PACKAGE_NAME,
+    track: "production",
+    aab: "outputs/pocketknife-release.aab",
+    json_key_data: play_json_key,
+    release_status: "completed",
+    metadata_path: metadata,
+    skip_upload_apk: true,
+    skip_upload_metadata: true,
+    skip_upload_changelogs: false,
+    skip_upload_images: true,
+    skip_upload_screenshots: true
+  )
+end
+
+# Release tag x.y.z: uploads the locked ipa of build_release_ios, attaches it to the App Store version x.y.z (created if missing), sets
+# "What's New" from the "iOS:" section of the tag message and submits for review. Apple releases the version to all users
+# right after approval (no manual step in App Store Connect).
+# Listing text and screenshots stay untouched (managed outside CI). New in-app purchases are not attached by the API:
+# tick them on the version page in App Store Connect before the first release tag.
+lane :upload_appstore do
+  options = {
+    api_key: asc_api_key,
+    app_identifier: BUNDLE_ID,
+    ipa: "iosApp/outputs/pocketknife.ipa",
+    skip_screenshots: true,
+    skip_metadata: false, # needed for release_notes; no fastlane/metadata folder exists, so nothing else is sent
+    release_notes: { "default" => release_notes("ios") },
+    submit_for_review: true,
+    automatic_release: true, # goes live right after approval
+    phased_release: false,
+    force: true, # no HTML preview / confirmation on CI
+    run_precheck_before_submit: false,
+    precheck_include_in_app_purchases: false,
+    submission_information: {
+      add_id_info_uses_idfa: false
+    }
+  }
+  begin
+    upload_to_app_store(options)
+  rescue StandardError => e
+    # Same harmless altool resume-file ERROR line as in upload_testflight: the binary is on App Store Connect, finish build selection +
+    # submission without uploading it again.
+    raise e unless e.message.include?("CDUploaderStateInfoResumeFilePath")
+    UI.important("altool resume-file error ignored, continuing without binary upload")
+    upload_to_app_store(options.merge(skip_binary_upload: true))
+  end
+end
