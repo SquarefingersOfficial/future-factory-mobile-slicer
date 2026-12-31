@@ -12,6 +12,8 @@ struct AppSettingsPageView: View {
     /// Kept while the page slides out after Kotlin already went back (its title / detail are gone from the state by then).
     @State private var title = ""
     @State private var detail: LicenseDetail?
+    /// Tutoriel de prise en main, rouvert depuis Réglages → Aide.
+    @State private var showingTutorial = false
 
     private var state: AppSettingsState { model.state }
     private var vm: AppSettingsViewModel { model.viewModel }
@@ -77,7 +79,36 @@ struct AppSettingsPageView: View {
                     }
                 }
             }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("AIDE")
+                    .font(.system(size: 13)).foregroundStyle(Theme.secondary).padding(.leading, 16)
+                CardList(count: 1) { _ in
+                    Button { showingTutorial = true } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "graduationcap.fill")
+                                .font(.system(size: 16, weight: .medium))
+                                .foregroundStyle(Theme.accent)
+                                .frame(width: 32, height: 32)
+                                .background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Tutoriel de prise en main").font(.system(size: 16, weight: .medium)).foregroundStyle(Theme.text)
+                                Text("Revoir les bases, écran par écran").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary)
+                        }
+                        .padding(.leading, 12).padding(.trailing, 14).padding(.vertical, 8)
+                        .frame(minHeight: 56)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
             footer
+        }
+        .sheet(isPresented: $showingTutorial) {
+            TutorialView()
         }
     }
 

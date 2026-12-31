@@ -170,6 +170,7 @@ struct RootView: View {
                 graph.onAppBackgrounded()
             }
         }
+        .tutorialFirstLaunch()
         .profileImportHost(profileImport)
         .printHandoffHost(printSheet)
         .paywallHost(paywall)
