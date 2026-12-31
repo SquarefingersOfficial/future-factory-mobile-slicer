@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-ios:
-    runs-on: macos-26
+    runs-on: xcode-27  # macos-26 ne fournit que Xcode 26.x ; xcode-27 fournit Xcode 27.2 epingle par xcode_version
     timeout-minutes: 120
     env:
       # Multi deblocage (interrupteur prevu par l'auteur d'origine ; aussi actif par defaut dans le fork)
