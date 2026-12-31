@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-ios:
-    runs-on: macos-26  # xcode-27 (Xcode 27.2) n'a assigne aucune machine en 2 tentatives de 15 min le 2026-12-31 ; repli macos-26
+    runs-on: macos-26-intel  # pools arm64 xcode-27 et macos-26 sans machine assignee le 2026-12-31 (3 runs annules apres 15 min) ; essai pool Intel
     timeout-minutes: 120
     env:
       # Multi deblocage (interrupteur prevu par l'auteur d'origine ; aussi actif par defaut dans le fork)
