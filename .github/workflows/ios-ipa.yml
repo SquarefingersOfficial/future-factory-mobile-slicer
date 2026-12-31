@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-ios:
-    runs-on: xcode-27  # macos-26 ne fournit que Xcode 26.x ; xcode-27 fournit Xcode 27.2 epingle par xcode_version
+    runs-on: macos-26  # xcode-27 (Xcode 27.2) n'a assigne aucune machine en 2 tentatives de 15 min le 2026-12-31 ; repli macos-26
     timeout-minutes: 120
     env:
       # Multi deblocage (interrupteur prevu par l'auteur d'origine ; aussi actif par defaut dans le fork)
@@ -64,6 +64,9 @@ jobs:
 
       - name: Generer le projet Xcode
         run: |
+          # Repli : Xcode 26.6 du runner macos-26 au lieu du 27.2 epingle
+          # (cible de deploiement iOS 26.0, aucune API iOS 27 dans le code).
+          echo "26.6" > xcode_version
           source tools/xcode_env.sh
           echo "DEVELOPER_DIR=$DEVELOPER_DIR"
           xcodebuild -version
